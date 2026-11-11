@@ -37,6 +37,9 @@ ExportedObj/
 *.csproj
 *.unityproj
 *.sln
+*.slnx
+.vsconfig
+.vscode/
 *.suo
 *.tmp
 *.user
@@ -63,6 +66,10 @@ sysinfo.txt
 *.unitypackage
 *.unitypackage.meta
 *.app
+
+# Large package tarballs
+*.tgz
+Packages/*.tgz
 
 # Crashlytics generated file
 crashlytics-build.properties

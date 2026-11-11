@@ -1,0 +1,3766 @@
+fileFormatVersion: 2
+guid: c0eb3738b14275549ba4c0f67dfe83f5
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 0
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_0
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 1426
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: af755af04733dd949b8656ffbd5e52ee
+      internalID: -1632458224
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_1
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 1426
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 448bd79043f1c8d439e42d243d167214
+      internalID: 1392042980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_2
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 1426
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 839c6a8bc139b4c47903a4fd1d57e2d9
+      internalID: -1657835178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_3
+      rect:
+        serializedVersion: 2
+        x: 214
+        y: 1426
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ba24cce7dfc08a246aa7b8482201daa5
+      internalID: -412357442
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_4
+      rect:
+        serializedVersion: 2
+        x: 285
+        y: 1426
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e6e75f6cfd2af2845b2220cc0174f21c
+      internalID: -500069232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_5
+      rect:
+        serializedVersion: 2
+        x: 356
+        y: 1426
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c1f26546476d4a247b855ecbddfcc951
+      internalID: 1082003742
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_6
+      rect:
+        serializedVersion: 2
+        x: 427
+        y: 1426
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 03b288e9046c2d34e9637541a33bff0f
+      internalID: 1844310828
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_7
+      rect:
+        serializedVersion: 2
+        x: 498
+        y: 1459
+        width: 69
+        height: 60
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 391dd6fc9defd5245a8c11bace1458e2
+      internalID: -1045309381
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_8
+      rect:
+        serializedVersion: 2
+        x: 569
+        y: 1426
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 53727e017a2ab734ca7fce282a96c55f
+      internalID: -1170968536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_9
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 1426
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0b3756b44467d2e43b4f876a11c35418
+      internalID: 1415206458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_10
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 1331
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 04258bee75187a14d9a81aaa009e4a21
+      internalID: 1081961918
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_11
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 1331
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9793a472e189adb4193d66b40029cc48
+      internalID: 670949014
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_12
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 1331
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 13354e20af3889343a2fc1702db0b9bf
+      internalID: -453521206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_13
+      rect:
+        serializedVersion: 2
+        x: 214
+        y: 1331
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8707fcc79d416b4439e1ab66fdb5d9c0
+      internalID: -1529003879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_14
+      rect:
+        serializedVersion: 2
+        x: 285
+        y: 1331
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0eecbb61b7399b941a1eac647248c98a
+      internalID: 1491220801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_15
+      rect:
+        serializedVersion: 2
+        x: 356
+        y: 1331
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6afb2c68bf66f744ca784c16f3c1af68
+      internalID: 883679014
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_16
+      rect:
+        serializedVersion: 2
+        x: 427
+        y: 1331
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a1386a36e86edcb41b3f9e11bd588b51
+      internalID: 724614562
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_17
+      rect:
+        serializedVersion: 2
+        x: 498
+        y: 1331
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 453025558de361845b8cf85a39bfc507
+      internalID: 1250702742
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_18
+      rect:
+        serializedVersion: 2
+        x: 569
+        y: 1331
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 02d4b64a54425f946bf401425594420d
+      internalID: 1603547518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_19
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 1331
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e5ced6a77114a7e47bc81c3b574a287b
+      internalID: -389879849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_20
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 1236
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 38fb2d056029ff04885482b444acbe01
+      internalID: 2080910245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_21
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 1236
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f55897753c87ab94cb1af5199c67c355
+      internalID: -1663948491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_22
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 1236
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7c21231beb6dadd46b2f546953219546
+      internalID: 1073632862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_23
+      rect:
+        serializedVersion: 2
+        x: 214
+        y: 1236
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: efa28c239f7795f478347629e359bcc4
+      internalID: 1391750586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_24
+      rect:
+        serializedVersion: 2
+        x: 285
+        y: 1236
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d52582c403421334e85141ae2f127a5a
+      internalID: -618517171
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_25
+      rect:
+        serializedVersion: 2
+        x: 356
+        y: 1236
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6ddbe70b4db19b5498ac05d323e53568
+      internalID: 183985981
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_26
+      rect:
+        serializedVersion: 2
+        x: 427
+        y: 1236
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9231be657b2336c46aa59392a2e50087
+      internalID: -1234015418
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_27
+      rect:
+        serializedVersion: 2
+        x: 498
+        y: 1236
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ab9e6e0265b4f384c8dc656bb4042d59
+      internalID: 442144819
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_28
+      rect:
+        serializedVersion: 2
+        x: 569
+        y: 1236
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bdf20433a52f0284f992bb272030c20f
+      internalID: -243873404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_29
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 1236
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4062352f2d470e54c9f855da37021957
+      internalID: 1936858361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_30
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 1141
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6e7cc5c369f3e9a49bfc3d4c550f16f2
+      internalID: -1801000136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_31
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 1141
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a93864152b079aa4d84f60e6f4a946da
+      internalID: -1315869626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_32
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 1141
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 634a73a58ee61b34782ebd192cf88a9b
+      internalID: -2030581945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_33
+      rect:
+        serializedVersion: 2
+        x: 214
+        y: 1141
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 68d5d9a4eeb9a1344a0e62d90c4596d5
+      internalID: 1405713140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_34
+      rect:
+        serializedVersion: 2
+        x: 285
+        y: 1141
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: af5e17b68aca2574a953c384a5b2c193
+      internalID: 197672050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_35
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 1142
+        width: 60
+        height: 91
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5a8718216462f964c87cfa62c430dac2
+      internalID: -106785849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_36
+      rect:
+        serializedVersion: 2
+        x: 427
+        y: 1141
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7ec481d7bf1bfe547810bf3100300eed
+      internalID: -902891493
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_37
+      rect:
+        serializedVersion: 2
+        x: 498
+        y: 1141
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d65620e2eead6884dad4d90998ec6783
+      internalID: -240064233
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_38
+      rect:
+        serializedVersion: 2
+        x: 569
+        y: 1141
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0c50ad47c928d574eb7e8929fcfd28b8
+      internalID: 379766565
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_39
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 1141
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 98d9304b4cc88144e83272cd5f2a80d2
+      internalID: -2069010910
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_40
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 1046
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a0f9d54b2ecc2b84a8a2b078ebe1dbad
+      internalID: 1348385500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_41
+      rect:
+        serializedVersion: 2
+        x: 74
+        y: 1046
+        width: 65
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7ead1ddf0da6ebf4c88ab8d4d1ab657e
+      internalID: 1687551002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_42
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 1046
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 179e0a0883afdf644814c1d9a77e8be0
+      internalID: 868991099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_43
+      rect:
+        serializedVersion: 2
+        x: 214
+        y: 1046
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7e172a2d6dee7394e9f49d43558598ec
+      internalID: -314894594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_44
+      rect:
+        serializedVersion: 2
+        x: 285
+        y: 1046
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 15cfcd72f712468418279e249e925e2d
+      internalID: -1388617514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_45
+      rect:
+        serializedVersion: 2
+        x: 356
+        y: 1046
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e6320c8f224464641a2f7f7ea6ba7e7d
+      internalID: 1537698603
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_46
+      rect:
+        serializedVersion: 2
+        x: 427
+        y: 1046
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ee1bd03ec455d00408d184d56b2f2281
+      internalID: -1007176612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_47
+      rect:
+        serializedVersion: 2
+        x: 498
+        y: 1046
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cb1b39480fe1e874282e7e790faf6490
+      internalID: 413075846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_48
+      rect:
+        serializedVersion: 2
+        x: 569
+        y: 1046
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 941c4599c8ef6d84786de69bdd66c5b0
+      internalID: 538056999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_49
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 1046
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 955c5da89b6a19340acfe520cbaeda0e
+      internalID: 1985576576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_50
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 951
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9647f1f946f1df74a86df1a5b489603f
+      internalID: 591008832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_51
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 951
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 28f7187c02def5c459a3457c6689a975
+      internalID: 263412061
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_52
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 951
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c40d905588baeac4b887201b847524f3
+      internalID: 759871051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_53
+      rect:
+        serializedVersion: 2
+        x: 214
+        y: 951
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d53a4b385bb07bd4e9225b9060cc07c2
+      internalID: 1925908636
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_54
+      rect:
+        serializedVersion: 2
+        x: 285
+        y: 951
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3f3992bd95f6c8a4c9bdc3c45cca6538
+      internalID: -1020047769
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_55
+      rect:
+        serializedVersion: 2
+        x: 356
+        y: 951
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 424247c7ac1270544976ad02d6bbfd4e
+      internalID: 2010701191
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_56
+      rect:
+        serializedVersion: 2
+        x: 427
+        y: 951
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: df1827bb610a53b4fbf77fe59d7da660
+      internalID: -620824875
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_57
+      rect:
+        serializedVersion: 2
+        x: 498
+        y: 951
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d7d63c1fa62bfb542b19e4f5a937d532
+      internalID: -1938901253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_58
+      rect:
+        serializedVersion: 2
+        x: 569
+        y: 951
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 936d52bfb9e3b9f40bbef22385437cbe
+      internalID: 1132192518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_59
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 951
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3dae8044a46a26746aaa49f584ea8ae6
+      internalID: -1080511301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_60
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 856
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ee3c6ac26bf3e8840bd11d14778bc1ef
+      internalID: -1365799641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_61
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 856
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b66b55e02478ae549bde688e3e46d97f
+      internalID: -29410861
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_62
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 856
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bdf965b06426a054592105f542e54c1c
+      internalID: -1348769548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_63
+      rect:
+        serializedVersion: 2
+        x: 214
+        y: 856
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6768b042d791fd143825c468bae39f54
+      internalID: -2105400577
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_64
+      rect:
+        serializedVersion: 2
+        x: 285
+        y: 856
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b43235fb080feaa478f94968035dbc19
+      internalID: -729032060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_65
+      rect:
+        serializedVersion: 2
+        x: 356
+        y: 856
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b23044739ae6579458049a4b5d546508
+      internalID: -2052699366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_66
+      rect:
+        serializedVersion: 2
+        x: 427
+        y: 856
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3570a09086983a444bc9b571cc173ee6
+      internalID: -1444527241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_67
+      rect:
+        serializedVersion: 2
+        x: 498
+        y: 856
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2e78bce7479059d439e1f56773cb1e89
+      internalID: 1928176726
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_68
+      rect:
+        serializedVersion: 2
+        x: 569
+        y: 856
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: acea899d0fc378944a9c449eca6d97ac
+      internalID: 1046106490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_69
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 856
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 401f7a41975da46428373012e565948b
+      internalID: -631747535
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_70
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 761
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b683ba3fda3258d4ba5b43de9f49a10d
+      internalID: 202190404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_71
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 761
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 698365b9bbd1b854f9f7a9417a0d6f9c
+      internalID: 2122113601
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_72
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 761
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aae6fa423bbc3154f953f64da6d9001c
+      internalID: 299174064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_73
+      rect:
+        serializedVersion: 2
+        x: 214
+        y: 761
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8e1f1888b074b534c943dff08dcd1e1c
+      internalID: -822587673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_74
+      rect:
+        serializedVersion: 2
+        x: 285
+        y: 761
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9f322d36eb9813b4cb8a69fab4cf52b1
+      internalID: 969073740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_75
+      rect:
+        serializedVersion: 2
+        x: 356
+        y: 761
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: abedfc7360ddae94a9828622f0f0a725
+      internalID: -2077386135
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_76
+      rect:
+        serializedVersion: 2
+        x: 427
+        y: 761
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 046262a3dc49d4b45a1c21bb0bd28f15
+      internalID: -1848981204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_77
+      rect:
+        serializedVersion: 2
+        x: 498
+        y: 760
+        width: 70
+        height: 94
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ac85aead93d509a41af3830c1d73a9da
+      internalID: -381331369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_78
+      rect:
+        serializedVersion: 2
+        x: 569
+        y: 761
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 32957318fbe8a7d4796fa3677f513835
+      internalID: -473126988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_79
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 761
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 47aba37816739c843b71a3f197e4e905
+      internalID: -880110541
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_80
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 666
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 76d00e30f5f91154aa45c530d5a33d1a
+      internalID: 356885115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_81
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 666
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7bcbd9866a125664da1e2c3858655c56
+      internalID: 491702993
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_82
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 666
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4e3efab914ee4d442bf914865aff5fea
+      internalID: -758692702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_83
+      rect:
+        serializedVersion: 2
+        x: 214
+        y: 666
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fd141353dd61f714fa1cb2454796a367
+      internalID: 215544753
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_84
+      rect:
+        serializedVersion: 2
+        x: 285
+        y: 666
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8648fbc970d761349b38ebf90cc51dad
+      internalID: -1414874574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_85
+      rect:
+        serializedVersion: 2
+        x: 356
+        y: 666
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c33a60da3eb64584bb24a3f7f75e06b5
+      internalID: -1822485177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_86
+      rect:
+        serializedVersion: 2
+        x: 427
+        y: 666
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ab67964e619897843b8cb3c4a54eab12
+      internalID: 1312644257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_87
+      rect:
+        serializedVersion: 2
+        x: 498
+        y: 666
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 96adb582c89becf4f9050acd2db1a32b
+      internalID: 379710976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_88
+      rect:
+        serializedVersion: 2
+        x: 569
+        y: 666
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3b61dd152373d98448ead1822f08b6c0
+      internalID: -1950182061
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_89
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 666
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ff5c3ba894e220945958b922009892d4
+      internalID: -1109478213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_90
+      rect:
+        serializedVersion: 2
+        x: 156
+        y: 589
+        width: 43
+        height: 61
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 348deebcb8bda2e428d6e6d63e641ea5
+      internalID: -845545211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_91
+      rect:
+        serializedVersion: 2
+        x: 227
+        y: 596
+        width: 43
+        height: 58
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7f76c75ad0be6984d8268d56b7543ea5
+      internalID: 1592452892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_92
+      rect:
+        serializedVersion: 2
+        x: 298
+        y: 599
+        width: 43
+        height: 49
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6c73e61e7984e5c43be9cb866d483378
+      internalID: 2063477416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_93
+      rect:
+        serializedVersion: 2
+        x: 369
+        y: 599
+        width: 43
+        height: 49
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b8005d8c797398541addf5f1443a7c23
+      internalID: -169687551
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_94
+      rect:
+        serializedVersion: 2
+        x: 441
+        y: 596
+        width: 41
+        height: 55
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 455226b5b526ef94995dea99938d59b0
+      internalID: 1106134587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_95
+      rect:
+        serializedVersion: 2
+        x: 514
+        y: 595
+        width: 37
+        height: 60
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b7f1c07a1408fce4799889e44121f17d
+      internalID: -1230438359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_96
+      rect:
+        serializedVersion: 2
+        x: 569
+        y: 570
+        width: 69
+        height: 95
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 61cce647200ee6847b3928dc5be388c3
+      internalID: -215239894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_97
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 571
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2562877a46f146b47b87db33dbb26951
+      internalID: -659456656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_98
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 476
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2a82bd4339b7d72498b29766bc656786
+      internalID: -974883801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_99
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 476
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dde4abb6ac202854cb3388d052f2f7e5
+      internalID: -332143542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_100
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 476
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 40de59eb0df95c44ab3633a9d9688f1e
+      internalID: 1753216971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_101
+      rect:
+        serializedVersion: 2
+        x: 214
+        y: 476
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0a7b5f9651b754f49adabf2387603cc8
+      internalID: -202194752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_102
+      rect:
+        serializedVersion: 2
+        x: 285
+        y: 476
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 33096f645ed32984db33569c9d8a5b96
+      internalID: 1378398674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_103
+      rect:
+        serializedVersion: 2
+        x: 356
+        y: 476
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 888265b234e5ace4bb616086c1afc7f2
+      internalID: -105910632
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_104
+      rect:
+        serializedVersion: 2
+        x: 427
+        y: 476
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c2c1dedb99a5b1641884e99f0ea21e0e
+      internalID: -1862827264
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_105
+      rect:
+        serializedVersion: 2
+        x: 498
+        y: 476
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 942fec53d73531343b50e27c7818c248
+      internalID: -1157549480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_106
+      rect:
+        serializedVersion: 2
+        x: 569
+        y: 476
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aedb907adb7dfb64894587ec87ec2dbe
+      internalID: -110055497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_107
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 476
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 84039e911d68d864d9af0c15d13a0ed0
+      internalID: 1168042949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_108
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 381
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1c1acf32b61495b4ebef627cfed2f4d0
+      internalID: 2021238015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_109
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 381
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 165fe6239f1874f48a89636a83fd2f34
+      internalID: -446649340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_110
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 381
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7fdbe712ed9029740a4e40d9464aea95
+      internalID: -2130347815
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_111
+      rect:
+        serializedVersion: 2
+        x: 214
+        y: 381
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cc255ec68841ecc45af8aaf07c057cff
+      internalID: 2116050858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_112
+      rect:
+        serializedVersion: 2
+        x: 285
+        y: 381
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 39748fefbfd915e4682f37d766c19ffc
+      internalID: 591924020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_113
+      rect:
+        serializedVersion: 2
+        x: 356
+        y: 381
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 911cbdba61ef9fe449d94a2a93617263
+      internalID: 1848579070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_114
+      rect:
+        serializedVersion: 2
+        x: 427
+        y: 381
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 24be5767cdcbdf6419188493d2479884
+      internalID: 1522630782
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_115
+      rect:
+        serializedVersion: 2
+        x: 498
+        y: 381
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b5804612df99965449cc8c4830714ade
+      internalID: -888104939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_116
+      rect:
+        serializedVersion: 2
+        x: 569
+        y: 381
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 242810c772d3c2c49921f3fcac789c47
+      internalID: 626297994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_117
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 405
+        width: 69
+        height: 69
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ffd7cb811a660694a967f503cee88c11
+      internalID: 1667191196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_118
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 286
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 34d10a0f34375be42ba39f7d5969fb55
+      internalID: 1245802811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_119
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 286
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3ae5891d352d5b64080d3d060cfeb8a5
+      internalID: 1935952116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_120
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 286
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4a09643175c0bd24783948462ff7cde1
+      internalID: -219585198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_121
+      rect:
+        serializedVersion: 2
+        x: 214
+        y: 286
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 950a646c0fdd5264ba7c2cb4f08d44c1
+      internalID: 1045823645
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_122
+      rect:
+        serializedVersion: 2
+        x: 285
+        y: 286
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9236f16cd14ea6c4f9be12bd96d5f0e7
+      internalID: -124440862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_123
+      rect:
+        serializedVersion: 2
+        x: 356
+        y: 286
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a3c447197fe327c489dd57c7d5ef87a5
+      internalID: 1842325336
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_124
+      rect:
+        serializedVersion: 2
+        x: 427
+        y: 286
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 337f5068e190dfb47957d131d9dd889a
+      internalID: 1313851751
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_125
+      rect:
+        serializedVersion: 2
+        x: 498
+        y: 286
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 835767e1d28409347ba827f27c2b6a27
+      internalID: -187831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_126
+      rect:
+        serializedVersion: 2
+        x: 569
+        y: 286
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 99189db3c414d6a4c998144b861d61f7
+      internalID: -991743299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_127
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 286
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 899bc43c8772b954b9da3daefbb3a82f
+      internalID: -1743853152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_128
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 191
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 971222c48e797884bb59e31e3a3603c6
+      internalID: -1738417399
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_129
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 191
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0f9a63721bb786945b319a299d24afaa
+      internalID: 2091968641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_130
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 206
+        width: 69
+        height: 78
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 413828f6677d4fd42878a7bc394b9e86
+      internalID: 451560763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_131
+      rect:
+        serializedVersion: 2
+        x: 213
+        y: 191
+        width: 70
+        height: 94
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 148096e9b35d8c84fbb4d61065034bf0
+      internalID: 1194004507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_132
+      rect:
+        serializedVersion: 2
+        x: 285
+        y: 191
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d8d1808e09b7f7b4e9afc369707ba9d9
+      internalID: 128016440
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_133
+      rect:
+        serializedVersion: 2
+        x: 356
+        y: 191
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 58d49156491d4724d91776de857ccae1
+      internalID: -796756476
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_134
+      rect:
+        serializedVersion: 2
+        x: 427
+        y: 191
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0a28c8c31270f1a48b3cd01f5333b242
+      internalID: -1980081148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_135
+      rect:
+        serializedVersion: 2
+        x: 498
+        y: 190
+        width: 69
+        height: 94
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7e079750388395245b7ffeaaa11e3901
+      internalID: -297287021
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_136
+      rect:
+        serializedVersion: 2
+        x: 569
+        y: 191
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 26bdcbe09d7954b49a02fa6b80fc1234
+      internalID: -427747554
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_137
+      rect:
+        serializedVersion: 2
+        x: 639
+        y: 191
+        width: 71
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 868f923a064777640a203e5ded908268
+      internalID: -1762399146
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_138
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 96
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6ab52853cad3c4d4583fdfb11eb8338c
+      internalID: -884147534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_139
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 96
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 403c9a3d4fc51264cb99eab591053d23
+      internalID: -340876459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_140
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 96
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6d9c60984ec1b6f4381c6b84f810f259
+      internalID: -338894158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_141
+      rect:
+        serializedVersion: 2
+        x: 214
+        y: 96
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1364f09e2be9db34696a06e0ca62b8b4
+      internalID: 1605112125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_142
+      rect:
+        serializedVersion: 2
+        x: 285
+        y: 96
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2ac32d6e6031a9543b1e51b396d9dcd1
+      internalID: 461256026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_143
+      rect:
+        serializedVersion: 2
+        x: 356
+        y: 96
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d0210e45a2fce0d42973e1dea1a9713c
+      internalID: -1005811157
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_144
+      rect:
+        serializedVersion: 2
+        x: 427
+        y: 96
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: df8bf40f6b120f64fa773470fbadd485
+      internalID: -1888100317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_145
+      rect:
+        serializedVersion: 2
+        x: 498
+        y: 96
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8dd495eac7cbb4b48b7b57cb7e3263de
+      internalID: 707767675
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_146
+      rect:
+        serializedVersion: 2
+        x: 569
+        y: 96
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 260f9caac4305b2478350d34bc0b2914
+      internalID: -1125587154
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_147
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 96
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c0d761e049995e74194e956dc36f4676
+      internalID: 1676343833
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_148
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 1
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8eca8460fcc67324283396e412a61f53
+      internalID: -1984013788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_149
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 1
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e93c6568501895847a8afedfc5e9593c
+      internalID: 142872412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_150
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 1
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c550adfac945ffd46a010a1ea23d0558
+      internalID: 999842804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_151
+      rect:
+        serializedVersion: 2
+        x: 214
+        y: 1
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 90d2f44d81e0ede408390f63eb8e6da3
+      internalID: 760650059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_152
+      rect:
+        serializedVersion: 2
+        x: 285
+        y: 1
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d93b0b2f52f4dd843b4af098ea38bbb8
+      internalID: -34284355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_153
+      rect:
+        serializedVersion: 2
+        x: 356
+        y: 1
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4a23e889503107f4dbb4c4911ad9dee4
+      internalID: -2083536639
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_154
+      rect:
+        serializedVersion: 2
+        x: 427
+        y: 1
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: caba7f9e1cc4733479ca4b2aff5eac70
+      internalID: 1780718345
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_155
+      rect:
+        serializedVersion: 2
+        x: 498
+        y: 1
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: be94a2f292a0c924ba3b41566673a16b
+      internalID: -725256697
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_156
+      rect:
+        serializedVersion: 2
+        x: 569
+        y: 1
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a095648c77e447d47920f981f33392fa
+      internalID: -274935279
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Jokers and Consumables - Jokers_157
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 1
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7a8c2ea3a96c1e045b66cf1129131ad6
+      internalID: -139164822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 065ccc97c14f6324ab2614c01414343e
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_0: -1632458224
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_1: 1392042980
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_10: 1081961918
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_100: 1753216971
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_101: -202194752
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_102: 1378398674
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_103: -105910632
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_104: -1862827264
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_105: -1157549480
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_106: -110055497
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_107: 1168042949
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_108: 2021238015
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_109: -446649340
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_11: 670949014
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_110: -2130347815
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_111: 2116050858
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_112: 591924020
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_113: 1848579070
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_114: 1522630782
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_115: -888104939
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_116: 626297994
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_117: 1667191196
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_118: 1245802811
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_119: 1935952116
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_12: -453521206
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_120: -219585198
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_121: 1045823645
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_122: -124440862
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_123: 1842325336
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_124: 1313851751
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_125: -187831
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_126: -991743299
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_127: -1743853152
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_128: -1738417399
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_129: 2091968641
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_13: -1529003879
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_130: 451560763
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_131: 1194004507
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_132: 128016440
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_133: -796756476
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_134: -1980081148
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_135: -297287021
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_136: -427747554
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_137: -1762399146
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_138: -884147534
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_139: -340876459
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_14: 1491220801
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_140: -338894158
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_141: 1605112125
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_142: 461256026
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_143: -1005811157
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_144: -1888100317
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_145: 707767675
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_146: -1125587154
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_147: 1676343833
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_148: -1984013788
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_149: 142872412
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_15: 883679014
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_150: 999842804
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_151: 760650059
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_152: -34284355
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_153: -2083536639
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_154: 1780718345
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_155: -725256697
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_156: -274935279
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_157: -139164822
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_16: 724614562
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_17: 1250702742
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_18: 1603547518
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_19: -389879849
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_2: -1657835178
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_20: 2080910245
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_21: -1663948491
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_22: 1073632862
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_23: 1391750586
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_24: -618517171
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_25: 183985981
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_26: -1234015418
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_27: 442144819
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_28: -243873404
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_29: 1936858361
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_3: -412357442
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_30: -1801000136
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_31: -1315869626
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_32: -2030581945
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_33: 1405713140
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_34: 197672050
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_35: -106785849
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_36: -902891493
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_37: -240064233
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_38: 379766565
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_39: -2069010910
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_4: -500069232
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_40: 1348385500
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_41: 1687551002
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_42: 868991099
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_43: -314894594
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_44: -1388617514
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_45: 1537698603
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_46: -1007176612
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_47: 413075846
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_48: 538056999
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_49: 1985576576
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_5: 1082003742
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_50: 591008832
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_51: 263412061
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_52: 759871051
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_53: 1925908636
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_54: -1020047769
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_55: 2010701191
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_56: -620824875
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_57: -1938901253
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_58: 1132192518
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_59: -1080511301
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_6: 1844310828
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_60: -1365799641
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_61: -29410861
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_62: -1348769548
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_63: -2105400577
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_64: -729032060
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_65: -2052699366
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_66: -1444527241
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_67: 1928176726
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_68: 1046106490
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_69: -631747535
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_7: -1045309381
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_70: 202190404
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_71: 2122113601
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_72: 299174064
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_73: -822587673
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_74: 969073740
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_75: -2077386135
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_76: -1848981204
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_77: -381331369
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_78: -473126988
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_79: -880110541
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_8: -1170968536
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_80: 356885115
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_81: 491702993
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_82: -758692702
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_83: 215544753
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_84: -1414874574
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_85: -1822485177
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_86: 1312644257
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_87: 379710976
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_88: -1950182061
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_89: -1109478213
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_9: 1415206458
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_90: -845545211
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_91: 1592452892
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_92: 2063477416
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_93: -169687551
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_94: 1106134587
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_95: -1230438359
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_96: -215239894
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_97: -659456656
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_98: -974883801
+      PC _ Computer - Balatro - Jokers and Consumables - Jokers_99: -332143542
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

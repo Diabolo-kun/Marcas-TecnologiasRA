@@ -1,0 +1,730 @@
+fileFormatVersion: 2
+guid: 5460335b1bc32c847adb4a5273957a0b
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 0
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Playing Cards - Card Backs, Enhancers and Seals_0
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 381
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6839a69055c93da44931ec98e4a4ad77
+      internalID: 272850305
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Playing Cards - Card Backs, Enhancers and Seals_1
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 381
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1402f743a2f7f5648a51437210c8b482
+      internalID: -1508712458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Playing Cards - Card Backs, Enhancers and Seals_2
+      rect:
+        serializedVersion: 2
+        x: 156
+        y: 433
+        width: 27
+        height: 27
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c471748f7d6facb4aba429470b688526
+      internalID: 445546241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Playing Cards - Card Backs, Enhancers and Seals_3
+      rect:
+        serializedVersion: 2
+        x: 214
+        y: 381
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3db5d10dca112b747873932eeec85acb
+      internalID: 1225500182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Playing Cards - Card Backs, Enhancers and Seals_4
+      rect:
+        serializedVersion: 2
+        x: 285
+        y: 380
+        width: 69
+        height: 94
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d220a2b0cf4acfa46832c73293bad785
+      internalID: 1265536754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Playing Cards - Card Backs, Enhancers and Seals_5
+      rect:
+        serializedVersion: 2
+        x: 356
+        y: 381
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 656e9c744eb8f9446b8dbfaa962053e7
+      internalID: 1316507037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Playing Cards - Card Backs, Enhancers and Seals_6
+      rect:
+        serializedVersion: 2
+        x: 427
+        y: 381
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ea1414adc8157634e981595ec8fb95db
+      internalID: -78212336
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Playing Cards - Card Backs, Enhancers and Seals_7
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 305
+        width: 33
+        height: 57
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4e820cbb504982242a83f6a59738ffdb
+      internalID: 1872679562
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Playing Cards - Card Backs, Enhancers and Seals_8
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 286
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 16383c6e23c260b4c8588d7af6fb0edc
+      internalID: -195627588
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Playing Cards - Card Backs, Enhancers and Seals_9
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 286
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 25c2fde16bbcf2249aa54cf03d1bb9dc
+      internalID: -1606149166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Playing Cards - Card Backs, Enhancers and Seals_10
+      rect:
+        serializedVersion: 2
+        x: 214
+        y: 286
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a569b5e6044b3224384235ef779189d5
+      internalID: 1703348450
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Playing Cards - Card Backs, Enhancers and Seals_11
+      rect:
+        serializedVersion: 2
+        x: 284
+        y: 285
+        width: 142
+        height: 95
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9580135fd5491b444b677e3dabe096da
+      internalID: -705760538
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Playing Cards - Card Backs, Enhancers and Seals_12
+      rect:
+        serializedVersion: 2
+        x: 427
+        y: 286
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4fc16037e66598f47a3572e570637211
+      internalID: 1441645414
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Playing Cards - Card Backs, Enhancers and Seals_13
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 191
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 97375f70cf0594c4bb2158916d5a2a42
+      internalID: -1270742672
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Playing Cards - Card Backs, Enhancers and Seals_14
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 191
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bbb169fc66c91a44daeb682def9bd2d2
+      internalID: -1577018570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Playing Cards - Card Backs, Enhancers and Seals_15
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 1
+        width: 211
+        height: 283
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1cc245558fdd3454b946ac1e171d8f81
+      internalID: -193034669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Playing Cards - Card Backs, Enhancers and Seals_16
+      rect:
+        serializedVersion: 2
+        x: 356
+        y: 191
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c91297bf5448a3b4ab45c028ec5fa38a
+      internalID: 2142690989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Playing Cards - Card Backs, Enhancers and Seals_17
+      rect:
+        serializedVersion: 2
+        x: 427
+        y: 191
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f0c91212ffae15b46b6e7b81724114d9
+      internalID: -1625207851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Playing Cards - Card Backs, Enhancers and Seals_18
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 96
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 74568bfd09bb4254f832522cacef2b0b
+      internalID: 253298378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Playing Cards - Card Backs, Enhancers and Seals_19
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 96
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4e922c5d48649a64188d80ddf67d0110
+      internalID: 292805362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Playing Cards - Card Backs, Enhancers and Seals_20
+      rect:
+        serializedVersion: 2
+        x: 369
+        y: 114
+        width: 43
+        height: 61
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aca834004a4447744aabfa0686087869
+      internalID: 1273829610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Playing Cards - Card Backs, Enhancers and Seals_21
+      rect:
+        serializedVersion: 2
+        x: 441
+        y: 127
+        width: 41
+        height: 41
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2b523e32855ee944082edf3b090a4466
+      internalID: 1116565554
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Playing Cards - Card Backs, Enhancers and Seals_22
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 1
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5a1e7c4a48ac28a4e9008fcc466205b8
+      internalID: 615990743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Playing Cards - Card Backs, Enhancers and Seals_23
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 1
+        width: 69
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e96dd8564a472564eb84e09d51e17a6b
+      internalID: 133196961
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Playing Cards - Card Backs, Enhancers and Seals_24
+      rect:
+        serializedVersion: 2
+        x: 369
+        y: 53
+        width: 27
+        height: 27
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4295dd07b8daefc46b51714ba1ca7f20
+      internalID: 852535355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Balatro - Playing Cards - Card Backs, Enhancers and Seals_25
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 53
+        width: 27
+        height: 27
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a19b67d56e557484488325b78fa40949
+      internalID: 1623296472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 6522d3091b88c15418e8e807942410c9
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":497.0,"y":475.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      PC _ Computer - Balatro - Playing Cards - Card Backs, Enhancers and Seals_0: 272850305
+      PC _ Computer - Balatro - Playing Cards - Card Backs, Enhancers and Seals_1: -1508712458
+      PC _ Computer - Balatro - Playing Cards - Card Backs, Enhancers and Seals_10: 1703348450
+      PC _ Computer - Balatro - Playing Cards - Card Backs, Enhancers and Seals_11: -705760538
+      PC _ Computer - Balatro - Playing Cards - Card Backs, Enhancers and Seals_12: 1441645414
+      PC _ Computer - Balatro - Playing Cards - Card Backs, Enhancers and Seals_13: -1270742672
+      PC _ Computer - Balatro - Playing Cards - Card Backs, Enhancers and Seals_14: -1577018570
+      PC _ Computer - Balatro - Playing Cards - Card Backs, Enhancers and Seals_15: -193034669
+      PC _ Computer - Balatro - Playing Cards - Card Backs, Enhancers and Seals_16: 2142690989
+      PC _ Computer - Balatro - Playing Cards - Card Backs, Enhancers and Seals_17: -1625207851
+      PC _ Computer - Balatro - Playing Cards - Card Backs, Enhancers and Seals_18: 253298378
+      PC _ Computer - Balatro - Playing Cards - Card Backs, Enhancers and Seals_19: 292805362
+      PC _ Computer - Balatro - Playing Cards - Card Backs, Enhancers and Seals_2: 445546241
+      PC _ Computer - Balatro - Playing Cards - Card Backs, Enhancers and Seals_20: 1273829610
+      PC _ Computer - Balatro - Playing Cards - Card Backs, Enhancers and Seals_21: 1116565554
+      PC _ Computer - Balatro - Playing Cards - Card Backs, Enhancers and Seals_22: 615990743
+      PC _ Computer - Balatro - Playing Cards - Card Backs, Enhancers and Seals_23: 133196961
+      PC _ Computer - Balatro - Playing Cards - Card Backs, Enhancers and Seals_24: 852535355
+      PC _ Computer - Balatro - Playing Cards - Card Backs, Enhancers and Seals_25: 1623296472
+      PC _ Computer - Balatro - Playing Cards - Card Backs, Enhancers and Seals_3: 1225500182
+      PC _ Computer - Balatro - Playing Cards - Card Backs, Enhancers and Seals_4: 1265536754
+      PC _ Computer - Balatro - Playing Cards - Card Backs, Enhancers and Seals_5: 1316507037
+      PC _ Computer - Balatro - Playing Cards - Card Backs, Enhancers and Seals_6: -78212336
+      PC _ Computer - Balatro - Playing Cards - Card Backs, Enhancers and Seals_7: 1872679562
+      PC _ Computer - Balatro - Playing Cards - Card Backs, Enhancers and Seals_8: -195627588
+      PC _ Computer - Balatro - Playing Cards - Card Backs, Enhancers and Seals_9: -1606149166
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
