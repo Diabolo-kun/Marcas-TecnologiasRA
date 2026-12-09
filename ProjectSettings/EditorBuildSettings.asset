@@ -14,9 +14,15 @@ EditorBuildSettings:
   - enabled: 0
     path: Assets/Scenes/Escena2.unity
     guid: 4d65c5a5a92d9544694d21534d710ad1
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/Escena3.unity
     guid: f6a7b8c9d0e1423456789abcdef01234
+  - enabled: 0
+    path: Assets/Scenes/Escena4_SolitarioAR.unity
+    guid: c0c9a62913c266a4aaf16a24db2a99bb
+  - enabled: 1
+    path: Assets/Scenes/Escena5_BalatroPopAR.unity
+    guid: fb29dd63fb5269e4192e0d6aef14b4bd
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0
