@@ -6,68 +6,53 @@ using UnityEngine.InputSystem;
 #endif
 
 /// <summary>
-/// Gestiona el Ground Plane fijo en el punto X (centro del mundo de Balatro Pop AR),
-/// el disparo táctil/ratón, la interacción con los botones virtuales de las 2 marcas
-/// y el Modo Test opcional.
+/// Gestiona el posicionamiento del mundo en "Balatro Pop AR" (Práctica 5) mediante una 3ª marca física (Joker):
+/// - Al enfocar la marca Joker (Status.TRACKED), fija y actualiza el centro del mundo (BalatroPopZone).
+/// - Al dejar de apuntar al Joker, los globos NO desaparecen: se quedan fijos en el último punto 3D
+///   y el Device Pose Tracker 6DOF de Vuforia mueve la ARCamera alrededor de ese punto.
+/// - Si vuelves a apuntar al Joker (en el mismo sitio o en otro), el centro del mundo se actualiza.
 /// </summary>
-#if UNITY_EDITOR
-[DefaultExecutionOrder(-500)]
-#endif
 public class ShooterARSetup : MonoBehaviour
 {
-    [Header("Referencias Vuforia Ground Plane")]
-    public PlaneFinderBehaviour planeFinder;
-    public ContentPositioningBehaviour contentPositioning;
-    public AnchorInputListenerBehaviour anchorInputListener;
-    public AnchorBehaviour groundPlaneStage;
+    [Header("Marca Central del Mundo (Joker)")]
+    public ImageTargetBehaviour worldCenterTarget;
 
     [Header("Gestor del Juego")]
     public ShooterGameManager gameManager;
+
+    [Header("Suavizado al actualizar centro")]
+    public float centerFollowSmooth = 12f;
 
     [Header("Opciones de Editor")]
     public bool enableKeyboardShortcuts = true;
 
     public bool IsZonePlaced { get; private set; }
-    public bool IsSurfaceDetected { get; private set; }
+    public bool IsCenterMarkTracked { get; private set; }
     public bool IsTestMode { get; private set; }
-    public float WaitingForPlaneSeconds { get; private set; }
+    public string DevicePoseStatusText { get; private set; } = "Iniciando sensores...";
 
     public event System.Action<bool> OnZonePlacedChanged;
-    public event System.Action<bool> OnSurfaceDetectedChanged;
+    public event System.Action<bool> OnCenterMarkTrackedChanged;
     public event System.Action<bool> OnTestModeChanged;
+    public event System.Action<string> OnDevicePoseStatusChanged;
 
     private Camera arCamera;
-    private float lastSurfaceHitTime = -10f;
-    private HitTestResult lastHitTestResult;
-    private bool hasValidHitResult = false;
-    private bool interactiveHitThisTap = false;
-    private bool isEditorWebcamMode = false;
     private AmmoMarkController[] markControllers;
+    private DevicePoseBehaviour devicePoseBehaviour;
+    private bool eventsBound = false;
 
     private void Awake()
     {
         arCamera = Camera.main;
 
-        if (planeFinder == null) planeFinder = FindFirstObjectByType<PlaneFinderBehaviour>();
-        if (planeFinder != null)
-        {
-            if (contentPositioning == null) contentPositioning = planeFinder.GetComponent<ContentPositioningBehaviour>();
-            if (anchorInputListener == null) anchorInputListener = planeFinder.GetComponent<AnchorInputListenerBehaviour>();
-        }
-        if (groundPlaneStage == null) groundPlaneStage = FindFirstObjectByType<AnchorBehaviour>();
-        if (gameManager == null) gameManager = FindFirstObjectByType<ShooterGameManager>();
+        if (gameManager == null)
+            gameManager = FindFirstObjectByType<ShooterGameManager>();
 
-        if (contentPositioning != null && groundPlaneStage != null)
+        if (worldCenterTarget == null)
         {
-            contentPositioning.AnchorStage = groundPlaneStage;
-            contentPositioning.DuplicateStage = false;
-        }
-
-        if (groundPlaneStage != null)
-        {
-            DefaultObserverEventHandler stageHandler = groundPlaneStage.GetComponent<DefaultObserverEventHandler>();
-            if (stageHandler != null)
-                stageHandler.StatusFilter = DefaultObserverEventHandler.TrackingStatusFilter.Tracked_ExtendedTracked_Limited;
+            GameObject centerObj = GameObject.Find("ImageTarget-CentroMundo");
+            if (centerObj != null)
+                worldCenterTarget = centerObj.GetComponent<ImageTargetBehaviour>();
         }
 
         markControllers = FindObjectsByType<AmmoMarkController>(FindObjectsInactive.Include, FindObjectsSortMode.None);
@@ -77,245 +62,144 @@ public class ShooterARSetup : MonoBehaviour
             gameManager.EnsureInitialized();
             gameManager.gameObject.SetActive(false);
         }
-
-#if UNITY_EDITOR
-        // En Unity Editor con Play Mode = WEBCAM, desactivar PlaneFinder para evitar NotImplementedException
-        // (en Android APK este bloque no se compila y Ground Plane funciona 100% normal).
-        VuforiaConfiguration vConfig = VuforiaConfiguration.Instance;
-        if (vConfig != null)
-        {
-            UnityEditor.SerializedObject so = new UnityEditor.SerializedObject(vConfig);
-            UnityEditor.SerializedProperty playModeProp = so.FindProperty("playmode.playModeType");
-            if (playModeProp != null && playModeProp.intValue == 0)
-            {
-                isEditorWebcamMode = true;
-                if (planeFinder != null)
-                {
-                    planeFinder.enabled = false;
-                    planeFinder.gameObject.SetActive(false);
-                }
-                if (anchorInputListener != null) anchorInputListener.enabled = false;
-                if (groundPlaneStage != null) groundPlaneStage.enabled = false;
-            }
-        }
-#endif
     }
-
-    private bool vuforiaEventsBound = false;
 
     private void Start()
     {
-        if (contentPositioning != null && groundPlaneStage != null)
-        {
-            contentPositioning.AnchorStage = groundPlaneStage;
-            contentPositioning.DuplicateStage = false;
-        }
-
-        if (groundPlaneStage != null)
-        {
-            DefaultObserverEventHandler stageHandler = groundPlaneStage.GetComponent<DefaultObserverEventHandler>();
-            if (stageHandler != null)
-                stageHandler.StatusFilter = DefaultObserverEventHandler.TrackingStatusFilter.Tracked_ExtendedTracked_Limited;
-        }
-
         BindVuforiaEvents();
     }
 
     private void BindVuforiaEvents()
     {
-        if (vuforiaEventsBound) return;
-        vuforiaEventsBound = true;
+        if (eventsBound) return;
+        eventsBound = true;
 
-        if (anchorInputListener != null && anchorInputListener.OnInputReceivedEvent != null)
-            anchorInputListener.OnInputReceivedEvent.AddListener(HandleAnchorInputReceived);
+        if (worldCenterTarget != null)
+            worldCenterTarget.OnTargetStatusChanged += HandleWorldCenterStatusChanged;
 
-        if (planeFinder != null)
+        if (VuforiaBehaviour.Instance != null && VuforiaBehaviour.Instance.DevicePoseBehaviour != null)
         {
-            if (planeFinder.OnAutomaticHitTest != null)
-                planeFinder.OnAutomaticHitTest.AddListener(HandleAutomaticHitTest);
-            if (planeFinder.OnInteractiveHitTest != null)
-                planeFinder.OnInteractiveHitTest.AddListener(HandleInteractiveHitTest);
+            devicePoseBehaviour = VuforiaBehaviour.Instance.DevicePoseBehaviour;
+            devicePoseBehaviour.OnTargetStatusChanged += HandleDevicePoseStatusChanged;
+            UpdateDevicePoseStatus(devicePoseBehaviour.TargetStatus);
         }
-
-        if (contentPositioning != null && contentPositioning.OnContentPlaced != null)
-            contentPositioning.OnContentPlaced.AddListener(HandleContentPlaced);
     }
 
     private void OnDestroy()
     {
-        if (!vuforiaEventsBound) return;
-        vuforiaEventsBound = false;
+        if (!eventsBound) return;
+        eventsBound = false;
 
-        if (anchorInputListener != null && anchorInputListener.OnInputReceivedEvent != null)
-            anchorInputListener.OnInputReceivedEvent.RemoveListener(HandleAnchorInputReceived);
+        if (worldCenterTarget != null)
+            worldCenterTarget.OnTargetStatusChanged -= HandleWorldCenterStatusChanged;
 
-        if (planeFinder != null)
-        {
-            if (planeFinder.OnAutomaticHitTest != null)
-                planeFinder.OnAutomaticHitTest.RemoveListener(HandleAutomaticHitTest);
-            if (planeFinder.OnInteractiveHitTest != null)
-                planeFinder.OnInteractiveHitTest.RemoveListener(HandleInteractiveHitTest);
-        }
-
-        if (contentPositioning != null && contentPositioning.OnContentPlaced != null)
-            contentPositioning.OnContentPlaced.RemoveListener(HandleContentPlaced);
+        if (devicePoseBehaviour != null)
+            devicePoseBehaviour.OnTargetStatusChanged -= HandleDevicePoseStatusChanged;
     }
 
     private void Update()
     {
-        UpdateSurfaceTracking();
+        // Si la marca central (Joker) está siendo vista (TRACKED), sincronizar la posición del mundo con ella
+        if (!IsTestMode && IsCenterMarkTracked && worldCenterTarget != null && gameManager != null)
+        {
+            SyncWorldCenterToMark(instant: false);
+        }
+
         HandlePointerInput();
         HandleKeyboardShortcuts();
     }
 
-    private void UpdateSurfaceTracking()
+    private void HandleWorldCenterStatusChanged(ObserverBehaviour behaviour, TargetStatus status)
     {
-        if (IsZonePlaced || IsTestMode)
+        if (IsTestMode) return;
+
+        // TRACKED (en cámara) y EXTENDED_TRACKED (fuera de cámara, calculada por sensores 6DOF):
+        // en ambos estados Vuforia calcula dónde está la marca real respecto al movimiento del móvil.
+        bool trackedOrExtended = status.Status == Status.TRACKED || status.Status == Status.EXTENDED_TRACKED;
+        if (trackedOrExtended != IsCenterMarkTracked)
         {
-            WaitingForPlaneSeconds = 0f;
-            return;
+            IsCenterMarkTracked = trackedOrExtended;
+            OnCenterMarkTrackedChanged?.Invoke(IsCenterMarkTracked);
         }
 
-        WaitingForPlaneSeconds += Time.deltaTime;
-        bool detectedNow = (Time.time - lastSurfaceHitTime) < 1.5f;
-        if (detectedNow != IsSurfaceDetected)
+        if (trackedOrExtended && gameManager != null)
         {
-            IsSurfaceDetected = detectedNow;
-            OnSurfaceDetectedChanged?.Invoke(IsSurfaceDetected);
+            if (!IsZonePlaced)
+            {
+                SyncWorldCenterToMark(instant: true);
+                IsZonePlaced = true;
+                gameManager.gameObject.SetActive(true);
+                ForceEnableZoneRenderers();
+                gameManager.StartNewMatch();
+                OnZonePlacedChanged?.Invoke(true);
+            }
+            else if (status.Status == Status.TRACKED)
+            {
+                // Solo si vuelve a estar visible en cámara actualizamos suavemente por si cambió de sitio
+                SyncWorldCenterToMark(instant: false);
+            }
         }
     }
 
-    private void HandleAutomaticHitTest(HitTestResult result)
+    private void SyncWorldCenterToMark(bool instant)
     {
-        if (IsZonePlaced || IsTestMode) return;
-        lastSurfaceHitTime = Time.time;
-        if (result != null)
+        if (worldCenterTarget == null || gameManager == null) return;
+
+        Vector3 targetPos = worldCenterTarget.transform.position;
+
+        // Mantener los globos siempre verticales (eje Y hacia arriba), tomando solo la orientación horizontal (yaw) de la carta
+        Vector3 flatForward = Vector3.ProjectOnPlane(worldCenterTarget.transform.forward, Vector3.up);
+        if (flatForward.sqrMagnitude < 0.001f)
+            flatForward = Vector3.ProjectOnPlane(worldCenterTarget.transform.up, Vector3.up);
+        if (flatForward.sqrMagnitude < 0.001f)
+            flatForward = Vector3.forward;
+
+        Quaternion targetRot = Quaternion.LookRotation(flatForward.normalized, Vector3.up);
+
+        if (instant)
         {
-            lastHitTestResult = result;
-            hasValidHitResult = true;
+            gameManager.transform.position = targetPos;
+            gameManager.transform.rotation = targetRot;
+        }
+        else
+        {
+            float t = Mathf.Clamp01(Time.deltaTime * centerFollowSmooth);
+            gameManager.transform.position = Vector3.Lerp(gameManager.transform.position, targetPos, t);
+            gameManager.transform.rotation = Quaternion.Slerp(gameManager.transform.rotation, targetRot, t);
         }
     }
 
-    private void HandleAnchorInputReceived(Vector2 screenPos)
+    private void HandleDevicePoseStatusChanged(ObserverBehaviour behaviour, TargetStatus status)
     {
-        if (IsZonePlaced || IsTestMode) return;
-        if (IsPointerOverUI(screenPos)) return;
-        if (AmmoMarkController.AnyMarkTracked) return;
-
-        TryPlaceAtScreenPosition(screenPos);
+        UpdateDevicePoseStatus(status);
     }
 
-    private void TryPlaceAtScreenPosition(Vector2 screenPos)
+    private void UpdateDevicePoseStatus(TargetStatus status)
     {
-        interactiveHitThisTap = false;
-
-        if (planeFinder != null && planeFinder.enabled)
-            planeFinder.PerformHitTest(screenPos);
-
-        if (!interactiveHitThisTap && hasValidHitResult && lastHitTestResult != null)
-            HandleInteractiveHitTest(lastHitTestResult);
-    }
-
-    private void HandleInteractiveHitTest(HitTestResult result)
-    {
-        if (IsZonePlaced || IsTestMode) return;
-        interactiveHitThisTap = true;
-        if (result != null)
-        {
-            lastHitTestResult = result;
-            hasValidHitResult = true;
-        }
-
-        if (contentPositioning != null && result != null)
-        {
-            contentPositioning.DuplicateStage = false;
-            contentPositioning.PositionContentAtPlaneAnchor(result);
-        }
-    }
-
-    /// <summary>
-    /// Una vez anclado el centro X, bloquea PlaneFinder y AnchorInputListener para que NINGÚN toque
-    /// vuelva a desplazar el centro del mundo hasta que el usuario pulse "Mover Zona".
-    /// </summary>
-    private void HandleContentPlaced(GameObject placedObj)
-    {
-        if (IsZonePlaced) return;
-
-        if (placedObj != null)
-        {
-            placedObj.SetActive(true);
-            DefaultObserverEventHandler stageHandler = placedObj.GetComponent<DefaultObserverEventHandler>();
-            if (stageHandler != null)
-                stageHandler.StatusFilter = DefaultObserverEventHandler.TrackingStatusFilter.Tracked_ExtendedTracked_Limited;
-        }
-
-        IsZonePlaced = true;
-        WaitingForPlaneSeconds = 0f;
-
-        if (anchorInputListener != null) anchorInputListener.enabled = false;
-        if (planeFinder != null) planeFinder.enabled = false;
-
-        if (gameManager != null)
-        {
-            gameManager.gameObject.SetActive(true);
-            ForceEnableZoneRenderers();
-            gameManager.StartNewMatch();
-        }
-
-        OnZonePlacedChanged?.Invoke(true);
+        string info = status.StatusInfo == StatusInfo.NORMAL ? "OK" : status.StatusInfo.ToString();
+        DevicePoseStatusText = $"Sensores 6DOF: {status.Status} ({info})";
+        OnDevicePoseStatusChanged?.Invoke(DevicePoseStatusText);
     }
 
     /// <summary>
-    /// Única forma de recolocar el punto X (invocada desde el botón "Mover Zona" del HUD).
+    /// Reinicia la espera de la marca central (Joker) para volver a fijar el centro desde cero.
     /// </summary>
-    public void RepositionZone()
+    public void ResetWorldCenter()
     {
         if (IsTestMode) SetTestMode(false);
 
         IsZonePlaced = false;
-        IsSurfaceDetected = false;
-        hasValidHitResult = false;
-        lastHitTestResult = null;
-        lastSurfaceHitTime = -10f;
-        WaitingForPlaneSeconds = 0f;
-
         if (gameManager != null)
         {
             gameManager.PauseAndClearMatch();
             gameManager.gameObject.SetActive(false);
         }
 
-        if (!isEditorWebcamMode)
-        {
-            if (planeFinder != null) planeFinder.enabled = true;
-            if (anchorInputListener != null) anchorInputListener.enabled = true;
-        }
-
         OnZonePlacedChanged?.Invoke(false);
     }
 
     /// <summary>
-    /// Respaldo para mesas lisas sin textura: fija el centro X a 1.1m delante de la cámara en el mundo real.
-    /// </summary>
-    public void ForcePlaceZoneInFrontOfCamera()
-    {
-        if (arCamera == null) arCamera = Camera.main;
-        if (groundPlaneStage == null || arCamera == null) return;
-
-        Vector3 forwardFlat = Vector3.ProjectOnPlane(arCamera.transform.forward, Vector3.up);
-        if (forwardFlat.sqrMagnitude < 0.001f) forwardFlat = Vector3.forward;
-        forwardFlat.Normalize();
-
-        Vector3 anchorPos = arCamera.transform.position + forwardFlat * 1.1f + Vector3.down * 0.45f;
-        groundPlaneStage.transform.position = anchorPos;
-        groundPlaneStage.transform.rotation = Quaternion.LookRotation(forwardFlat, Vector3.up);
-
-        IsZonePlaced = false;
-        HandleContentPlaced(groundPlaneStage.gameObject);
-    }
-
-    /// <summary>
-    /// Modo Test opcional: coloca la zona delante de la cámara para probar sin buscar superficie ni marcas.
+    /// Modo Test opcional: coloca la zona delante de la cámara para probar sin marcas físicas.
     /// </summary>
     public void SetTestMode(bool active)
     {
@@ -326,32 +210,31 @@ public class ShooterARSetup : MonoBehaviour
 
         if (IsTestMode)
         {
-            if (planeFinder != null) planeFinder.enabled = false;
-            if (anchorInputListener != null) anchorInputListener.enabled = false;
             SetMarksEnabled(false);
 
-            if (groundPlaneStage != null && arCamera != null)
+            if (gameManager != null && arCamera != null)
             {
                 Vector3 forwardFlat = Vector3.ProjectOnPlane(arCamera.transform.forward, Vector3.up);
                 if (forwardFlat.sqrMagnitude < 0.001f) forwardFlat = Vector3.forward;
                 forwardFlat.Normalize();
 
-                groundPlaneStage.transform.position = arCamera.transform.position + forwardFlat * 1.15f + Vector3.down * 0.45f;
-                groundPlaneStage.transform.rotation = Quaternion.LookRotation(forwardFlat, Vector3.up);
-            }
-
-            IsZonePlaced = true;
-            if (gameManager != null)
-            {
+                gameManager.transform.position = arCamera.transform.position + forwardFlat * 1.55f + Vector3.down * 0.45f;
+                gameManager.transform.rotation = Quaternion.LookRotation(forwardFlat, Vector3.up);
                 gameManager.gameObject.SetActive(true);
                 ForceEnableZoneRenderers();
                 gameManager.StartNewMatch();
             }
+            IsZonePlaced = true;
         }
         else
         {
             SetMarksEnabled(true);
-            RepositionZone();
+            IsZonePlaced = false;
+            if (gameManager != null)
+            {
+                gameManager.PauseAndClearMatch();
+                gameManager.gameObject.SetActive(false);
+            }
         }
 
         OnTestModeChanged?.Invoke(IsTestMode);
@@ -360,13 +243,15 @@ public class ShooterARSetup : MonoBehaviour
 
     private void SetMarksEnabled(bool enabled)
     {
-        if (markControllers == null) return;
-        foreach (AmmoMarkController mc in markControllers)
+        if (markControllers != null)
         {
-            if (mc == null) continue;
-            ObserverBehaviour obs = mc.GetComponent<ObserverBehaviour>();
-            if (obs != null) obs.enabled = enabled;
-            mc.enabled = enabled;
+            foreach (AmmoMarkController mc in markControllers)
+            {
+                if (mc == null) continue;
+                ObserverBehaviour obs = mc.GetComponent<ObserverBehaviour>();
+                if (obs != null) obs.enabled = enabled;
+                mc.enabled = enabled;
+            }
         }
     }
 
@@ -388,7 +273,7 @@ public class ShooterARSetup : MonoBehaviour
 
         Ray ray = arCamera.ScreenPointToRay(screenPos);
 
-        // 1. Prioridad máxima: botones virtuales 3D de las marcas físicas
+        // 1. Prioridad máxima: botones virtuales 3D de las marcas de munición (As Corazones / As Picas)
         RaycastHit[] hits = Physics.RaycastAll(ray, 25f);
         if (hits != null && hits.Length > 0)
         {
@@ -403,28 +288,10 @@ public class ShooterARSetup : MonoBehaviour
             }
         }
 
-        // 2. Si la zona ya está fijada en X -> disparar carta hacia donde se toca/apunta
+        // 2. Si el centro del mundo ya fue fijado -> disparar carta hacia el punto tocado
         if (IsZonePlaced && gameManager != null)
         {
             gameManager.FireFromCamera(arCamera, ray.direction);
-            return;
-        }
-
-        // 3. Si la zona aún no está colocada y no hay marca delante -> intentar colocar en Ground Plane
-        if (!IsZonePlaced && !IsTestMode && !AmmoMarkController.AnyMarkTracked)
-        {
-            if (hasValidHitResult)
-            {
-                TryPlaceAtScreenPosition(screenPos);
-                if (IsZonePlaced) return;
-            }
-
-#if UNITY_EDITOR
-            if (isEditorWebcamMode)
-            {
-                ForcePlaceZoneInFrontOfCamera();
-            }
-#endif
         }
     }
 

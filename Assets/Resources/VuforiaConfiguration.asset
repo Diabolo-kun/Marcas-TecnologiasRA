@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: VuforiaConfiguration
   m_EditorClassIdentifier: Vuforia.Unity.Engine.dll::Vuforia.VuforiaConfiguration
   vuforia:
-    vuforiaLicenseKey: 
+    vuforiaLicenseKey: AccpGRX/////AAABmS26McRJXU1ir7g0JgaxbMob4QbM8KTOz40FgMppnXjgv6PJbUXExeKDEuJLUA01x4HIIdxWUBGnGRYWZQ/8rbb4CD51IJblRCATWRMvhdTr5I36fsA3crKB3NxZgq9tBUZpQxLzlv+2kzWRZz7fIBnQAj+xBtfOU9RbD+esskyLJHKiXIhmc3DqwHJolQE381Xjrvip8CpguqaI1WHAfc8hrD8UQ9j8zuArPPnIsb8PG+kyMftsnaNwVlzIzBCbYi6ipnVaclztWkRVuUh9HEAjrlp/dyZaFpkIXA0pS1oCLD3OpkN8CHQrkxqrHpC0yikuTi7XQIES7wXO93QQzWeUvkDNQh1pryr5zsOkampC
     ufoLicenseKey: QVhuVjUvci8vLy8vQUFBQUtGLzBvNzk1WlVkeG15SWhpQVZ3d0J0UW1rMTRNUHo3cWJkT2hLL2lJYkhJL2J3WDRmNkxnMmhCd054c3dqOFhwUmlJU2hsY0hhbG9Ud3REazYzUnZrWWV0dEdpMnBqK083UWNPVFgyTUhJaHdIRkt1UGNjVEpWdWhBaDQ5dU9waWxqbFdremhvWVdUZDVwbjRzQWxLWGk5bUgyaGhteVd0SmRhazZoeXdzd29vcFBWRWJIR0F3a0NGaWlqT1p1K1pJU1N2SENhbEc5UE0xZ3I5VlQxc1NVRlVFMGs3WkpaeG1pRGJ4Z2gzTWNOT3EwV2dvd0NjazBYUysva01HY1hicDBUZW1kYnRhbFgxa2hsWVkxSFhCc0NHalVJV3pCSmhaNUhFMVY0cERibisvSzZ6NWdSVFFOWXRvVzNtd0RrdlFBZitKWDA4ZkRWNG9ESHVyMGNzT3dxWGNzMTZxQjBuRVRaMmM0N2YyNEw=
     delayedInitialization: 0
     cameraFocusModeSetting: 2
     cameraDeviceModeSetting: -1
-    maxSimultaneousImageTargets: 2
+    maxSimultaneousImageTargets: 3
     virtualSceneScaleFactor: 1
     modelTargetRecoWhileExtendedTracked: 1
     shareRecordingsInITunes: 0
@@ -42,7 +42,7 @@ MonoBehaviour:
     videoBackgroundEnabled: 1
   deviceTracker:
     autoStartTracker: 1
-    arcoreRequirement: 1
+    arcoreRequirement: 0
     autoImportArcore: 1
     thirdPartyARCoreClientDetected: 0
   playmode:

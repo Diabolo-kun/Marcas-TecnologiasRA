@@ -12,7 +12,10 @@ using UnityEngine.InputSystem.UI;
 #endif
 
 /// <summary>
-/// Constructor automático para la Escena 5 (Práctica 5: "Balatro Pop AR").
+/// Constructor automático para la Escena 5 (Práctica 5: "Balatro Pop AR" con 3 Marcas, sin Ground Plane):
+/// - Marca Central (joker): fija y actualiza el centro del mundo 3D (los globos no desaparecen al apartarla).
+/// - Marca As de Corazones (ascorazones) + Botón Virtual: carga munición ROJA.
+/// - Marca As de Picas (aspicas) + Botón Virtual: carga munición NEGRA.
 /// Menú: Tools -> Practica 5 -> Crear o Reconstruir Escena 5 (Balatro Pop AR)
 /// </summary>
 public static class Practica5SceneBuilder
@@ -26,22 +29,17 @@ public static class Practica5SceneBuilder
     {
         Scene baseScene = EditorSceneManager.OpenScene(BaseScene3Path, OpenSceneMode.Single);
 
-        // Optimización móvil: desactivar sombras en la Directional Light para máximo FPS en Android
+        // Optimización móvil: sin sombras en Directional Light
         Light dirLight = Object.FindFirstObjectByType<Light>();
         if (dirLight != null)
             dirLight.shadows = LightShadows.None;
 
-        // Limpiar objetos de Práctica 3 dentro de Ground Plane Stage
+        // Eliminar Ground Plane Stage, Plane Finder y controladores antiguos de Práctica 3
         GameObject stageObj = GameObject.Find("Ground Plane Stage");
-        if (stageObj != null)
-        {
-            for (int i = stageObj.transform.childCount - 1; i >= 0; i--)
-                Object.DestroyImmediate(stageObj.transform.GetChild(i).gameObject);
+        if (stageObj != null) Object.DestroyImmediate(stageObj);
 
-            DefaultObserverEventHandler stageHandler = stageObj.GetComponent<DefaultObserverEventHandler>();
-            if (stageHandler != null)
-                stageHandler.StatusFilter = DefaultObserverEventHandler.TrackingStatusFilter.Tracked_ExtendedTracked_Limited;
-        }
+        GameObject planeFinderObj = GameObject.Find("Plane Finder");
+        if (planeFinderObj != null) Object.DestroyImmediate(planeFinderObj);
 
         GroundPlaneController oldCtrl = Object.FindFirstObjectByType<GroundPlaneController>();
         if (oldCtrl != null) Object.DestroyImmediate(oldCtrl.gameObject);
@@ -49,47 +47,22 @@ public static class Practica5SceneBuilder
         foreach (Canvas c in Object.FindObjectsByType<Canvas>(FindObjectsSortMode.None))
             Object.DestroyImmediate(c.gameObject);
 
-        // 1. Crear ShooterGameManager como hijo del Ground Plane Stage (su origen 0,0,0 es el centro fijo X)
+        // 1. Crear BalatroPopZone en la raíz de la escena (su posición se fija/actualiza con la marca Joker)
         GameObject zoneObj = new GameObject("BalatroPopZone");
-        if (stageObj != null)
-            zoneObj.transform.SetParent(stageObj.transform, false);
-        zoneObj.transform.localPosition = Vector3.zero;
-        zoneObj.transform.localRotation = Quaternion.identity;
-
+        zoneObj.transform.position = Vector3.zero;
+        zoneObj.transform.rotation = Quaternion.identity;
         ShooterGameManager gameManager = zoneObj.AddComponent<ShooterGameManager>();
 
-        // 2. Configurar Plane Finder (Height = 0.6 para mesas, DuplicateStage = false, DefaultPlaneIndicator_URP)
+        // 2. Crear 3ª Marca: Centro del Mundo (joker) — SIN DefaultObserverEventHandler para que no oculte nada
+        ImageTargetBehaviour centerMark = CreateWorldCenterMark("ImageTarget-CentroMundo", "joker", 1.426758f, Vector3.zero);
+
+        // 3. Crear ShooterARSetup vinculado a la marca central y al GameManager
         GameObject setupObj = new GameObject("ShooterARSetup");
         ShooterARSetup arSetup = setupObj.AddComponent<ShooterARSetup>();
+        arSetup.worldCenterTarget = centerMark;
         arSetup.gameManager = gameManager;
-        arSetup.planeFinder = Object.FindFirstObjectByType<PlaneFinderBehaviour>();
 
-        if (arSetup.planeFinder != null)
-        {
-            SerializedObject pfSo = new SerializedObject(arSetup.planeFinder);
-            SerializedProperty heightProp = pfSo.FindProperty("Height");
-            if (heightProp != null) heightProp.floatValue = 0.6f;
-            pfSo.ApplyModifiedPropertiesWithoutUndo();
-
-            if (arSetup.planeFinder.PlaneIndicator == null)
-            {
-                GameObject indicator = AssetDatabase.LoadAssetAtPath<GameObject>(
-                    "Packages/com.ptc.vuforia.engine/Vuforia/Prefabs/Variants/DefaultPlaneIndicator_URP.prefab");
-                if (indicator != null)
-                    arSetup.planeFinder.PlaneIndicator = indicator;
-            }
-
-            arSetup.contentPositioning = arSetup.planeFinder.GetComponent<ContentPositioningBehaviour>();
-            arSetup.anchorInputListener = arSetup.planeFinder.GetComponent<AnchorInputListenerBehaviour>();
-
-            if (arSetup.contentPositioning != null)
-                arSetup.contentPositioning.DuplicateStage = false;
-        }
-
-        if (stageObj != null)
-            arSetup.groundPlaneStage = stageObj.GetComponent<AnchorBehaviour>();
-
-        // 3. Crear Marca 1: As de Corazones (ascorazones) -> Munición Roja ♥
+        // 4. Crear Marca 1 de Munición: As de Corazones (ascorazones) -> Munición ROJA
         CreateAmmoMark(
             objName: "ImageTarget-AsCorazones",
             targetName: "ascorazones",
@@ -97,12 +70,12 @@ public static class Practica5SceneBuilder
             ammoColor: AmmoColor.Red,
             gameManager: gameManager,
             spriteAssetPath: "Assets/Resources/Cartas/Corazones/Corazones_01_A.png",
-            buttonLabel: "CARGAR ROJAS ♥",
+            buttonLabel: "CARGAR ROJAS",
             buttonColor: new Color(0.86f, 0.16f, 0.22f),
             worldOffset: new Vector3(-1.2f, 0f, 0f)
         );
 
-        // 4. Crear Marca 2: As de Picas (aspicas) -> Munición Negra ♠ (con Joker flotando)
+        // 5. Crear Marca 2 de Munición: As de Picas (aspicas) -> Munición NEGRA (con Joker flotando)
         CreateAmmoMark(
             objName: "ImageTarget-AsPicas",
             targetName: "aspicas",
@@ -110,18 +83,18 @@ public static class Practica5SceneBuilder
             ammoColor: AmmoColor.Black,
             gameManager: gameManager,
             spriteAssetPath: "Assets/Comodines 8bits/PC _ Computer - Balatro - Jokers and Consumables - Jokers_0.png",
-            buttonLabel: "CARGAR NEGRAS ♠",
+            buttonLabel: "CARGAR NEGRAS",
             buttonColor: new Color(0.16f, 0.20f, 0.30f),
             worldOffset: new Vector3(1.2f, 0f, 0f)
         );
 
-        // 5. Crear HUD Horizontal
+        // 6. Crear HUD Vertical
         GameObject hudObj = new GameObject("ShooterHUD");
         ShooterHUD hud = hudObj.AddComponent<ShooterHUD>();
         hud.gameManager = gameManager;
         hud.arSetup = arSetup;
 
-        // 6. Asegurar EventSystem compatible con InputSystem
+        // 7. Asegurar EventSystem compatible con InputSystem
         if (Object.FindFirstObjectByType<EventSystem>() == null)
         {
             GameObject esObj = new GameObject("EventSystem");
@@ -138,10 +111,20 @@ public static class Practica5SceneBuilder
 
         AssetDatabase.SaveAssets();
         AssetDatabase.Refresh();
-        Debug.Log($"[Práctica 5] Escena 5 creada correctamente en: {ScenePath}");
+        Debug.Log($"[Práctica 5] Escena 5 (3 Marcas, sin Ground Plane) creada correctamente en: {ScenePath}");
         EditorUtility.DisplayDialog("Práctica 5 Lista",
-            "Se ha creado 'Assets/Scenes/Escena5_BalatroPopAR.unity' y se ha activado en Build Settings para compilar el APK.",
+            "Se ha reconstruido 'Assets/Scenes/Escena5_BalatroPopAR.unity' con la 3ª marca (Joker) como centro del mundo (sin Ground Plane).",
             "OK");
+    }
+
+    private static ImageTargetBehaviour CreateWorldCenterMark(string objName, string targetName, float aspectRatio, Vector3 worldOffset)
+    {
+        GameObject targetObj = new GameObject(objName);
+        targetObj.transform.position = worldOffset;
+
+        ImageTargetBehaviour itb = targetObj.AddComponent<ImageTargetBehaviour>();
+        ConfigureImageTarget(itb, targetName, aspectRatio);
+        return itb;
     }
 
     private static void CreateAmmoMark(
@@ -159,25 +142,7 @@ public static class Practica5SceneBuilder
         targetObj.transform.position = worldOffset;
 
         ImageTargetBehaviour itb = targetObj.AddComponent<ImageTargetBehaviour>();
-        SerializedObject so = new SerializedObject(itb);
-        SerializedProperty typeProp = so.FindProperty("mImageTargetType");
-        SerializedProperty dbProp = so.FindProperty("mDataSetPath");
-        SerializedProperty nameProp = so.FindProperty("mTrackableName");
-        SerializedProperty initProp = so.FindProperty("mInitializedInEditor");
-        SerializedProperty aspectProp = so.FindProperty("mAspectRatio");
-        SerializedProperty widthProp = so.FindProperty("mWidth");
-        SerializedProperty heightProp = so.FindProperty("mHeight");
-        SerializedProperty upgradeProp = so.FindProperty("mTrackingOptimizationNeedsUpgrade");
-
-        if (typeProp != null) typeProp.intValue = 0; // PREDEFINED
-        if (dbProp != null) dbProp.stringValue = DatabasePath;
-        if (nameProp != null) nameProp.stringValue = targetName;
-        if (initProp != null) initProp.boolValue = true;
-        if (aspectProp != null) aspectProp.floatValue = aspectRatio;
-        if (widthProp != null) widthProp.floatValue = 1f;
-        if (heightProp != null) heightProp.floatValue = aspectRatio;
-        if (upgradeProp != null) upgradeProp.boolValue = false;
-        so.ApplyModifiedPropertiesWithoutUndo();
+        ConfigureImageTarget(itb, targetName, aspectRatio);
 
         AmmoMarkController controller = targetObj.AddComponent<AmmoMarkController>();
         controller.ammoToEquip = ammoColor;
@@ -185,21 +150,21 @@ public static class Practica5SceneBuilder
 
         EnsureSpriteImport(spriteAssetPath);
 
-        // Visual flotante encima de la marca
+        // Visual flotante grande encima de la marca
         GameObject visualObj = new GameObject("FloatingVisual");
         visualObj.transform.SetParent(targetObj.transform, false);
-        visualObj.transform.localPosition = new Vector3(0f, 0.35f, 0f);
-        visualObj.transform.localScale = Vector3.one * 0.45f;
+        visualObj.transform.localPosition = new Vector3(0f, 0.65f, 0f);
+        visualObj.transform.localScale = Vector3.one * 0.90f;
         SpriteRenderer sr = visualObj.AddComponent<SpriteRenderer>();
         sr.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(spriteAssetPath);
         controller.floatingVisual = visualObj.transform;
 
-        // Botón virtual 3D debajo (sin sombras para máximo rendimiento)
+        // Botón virtual 3D grande debajo (sin sombras)
         GameObject btnObj = GameObject.CreatePrimitive(PrimitiveType.Cube);
         btnObj.name = "VirtualButton";
         btnObj.transform.SetParent(targetObj.transform, false);
-        btnObj.transform.localPosition = new Vector3(0f, 0.05f, -0.48f);
-        btnObj.transform.localScale = new Vector3(0.68f, 0.08f, 0.24f);
+        btnObj.transform.localPosition = new Vector3(0f, 0.08f, -0.68f);
+        btnObj.transform.localScale = new Vector3(1.15f, 0.14f, 0.42f);
 
         MeshRenderer btnRend = btnObj.GetComponent<MeshRenderer>();
         if (btnRend != null)
@@ -207,9 +172,12 @@ public static class Practica5SceneBuilder
             btnRend.shadowCastingMode = ShadowCastingMode.Off;
             btnRend.receiveShadows = false;
             Shader s = Shader.Find("Universal Render Pipeline/Lit") ?? Shader.Find("Standard");
-            Material m = new Material(s);
-            m.color = buttonColor;
-            btnRend.sharedMaterial = m;
+            if (s != null)
+            {
+                Material m = new Material(s);
+                m.color = buttonColor;
+                btnRend.sharedMaterial = m;
+            }
         }
 
         AmmoVirtualButtonHitbox hitbox = btnObj.AddComponent<AmmoVirtualButtonHitbox>();
@@ -229,6 +197,29 @@ public static class Practica5SceneBuilder
         tm.fontSize = 36;
         tm.fontStyle = FontStyle.Bold;
         tm.color = Color.white;
+    }
+
+    private static void ConfigureImageTarget(ImageTargetBehaviour itb, string targetName, float aspectRatio)
+    {
+        SerializedObject so = new SerializedObject(itb);
+        SerializedProperty typeProp = so.FindProperty("mImageTargetType");
+        SerializedProperty dbProp = so.FindProperty("mDataSetPath");
+        SerializedProperty nameProp = so.FindProperty("mTrackableName");
+        SerializedProperty initProp = so.FindProperty("mInitializedInEditor");
+        SerializedProperty aspectProp = so.FindProperty("mAspectRatio");
+        SerializedProperty widthProp = so.FindProperty("mWidth");
+        SerializedProperty heightProp = so.FindProperty("mHeight");
+        SerializedProperty upgradeProp = so.FindProperty("mTrackingOptimizationNeedsUpgrade");
+
+        if (typeProp != null) typeProp.intValue = 0; // PREDEFINED
+        if (dbProp != null) dbProp.stringValue = DatabasePath;
+        if (nameProp != null) nameProp.stringValue = targetName;
+        if (initProp != null) initProp.boolValue = true;
+        if (aspectProp != null) aspectProp.floatValue = aspectRatio;
+        if (widthProp != null) widthProp.floatValue = 1f;
+        if (heightProp != null) heightProp.floatValue = aspectRatio;
+        if (upgradeProp != null) upgradeProp.boolValue = false;
+        so.ApplyModifiedPropertiesWithoutUndo();
     }
 
     private static void EnsureSpriteImport(string assetPath)

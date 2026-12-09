@@ -19,10 +19,10 @@ public class ShooterGameManager : MonoBehaviour
     public int maxComboMultiplier = 5;
 
     [Header("Volumen 3D de Generación alrededor del Centro X")]
-    public float minSpawnRadius = 0.45f;
-    public float maxSpawnRadius = 1.30f;
-    public float minSpawnHeight = 0.22f;
-    public float maxSpawnHeight = 0.92f;
+    public float minSpawnRadius = 0.85f;
+    public float maxSpawnRadius = 1.95f;
+    public float minSpawnHeight = 0.30f;
+    public float maxSpawnHeight = 1.30f;
 
     [Header("Física de Disparo")]
     public float projectileSpeed = 4.2f;
@@ -60,16 +60,25 @@ public class ShooterGameManager : MonoBehaviour
     private Material blackBalloonMat;
     private Material goldBalloonMat;
 
+    private struct CardEntry
+    {
+        public Sprite sprite;
+        public int points;
+    }
+
     // Sprites cacheados una sola vez
-    private readonly List<(Sprite sprite, int points)> redCards = new List<(Sprite, int)>();
-    private readonly List<(Sprite sprite, int points)> blackCards = new List<(Sprite, int)>();
+    private readonly List<CardEntry> redCards = new List<CardEntry>();
+    private readonly List<CardEntry> blackCards = new List<CardEntry>();
     private Sprite redAmmoSprite;
     private Sprite blackAmmoSprite;
     private Sprite jokerSprite;
 
-    // Un único sistema de partículas reciclado
-    private ParticleSystem popParticles;
-    private ParticleSystemRenderer popParticlesRenderer;
+    // Mini efecto de explosión reciclado (6 esferas ligeras sin usar ParticleSystem para evitar Stripping IL2CPP en Android)
+    private readonly Transform[] popFragments = new Transform[6];
+    private readonly MeshRenderer[] popFragmentRenderers = new MeshRenderer[6];
+    private readonly Vector3[] popFragmentDirs = new Vector3[6];
+    private float popEffectTimer = 0f;
+    private Vector3 popOrigin;
 
     private bool isInitialized = false;
     private float lastFireTime = -10f;
@@ -109,13 +118,13 @@ public class ShooterGameManager : MonoBehaviour
         jokerSprite = LoadSpriteSafe("Cartas/Dorso_Rojo");
     }
 
-    private void LoadSuitInto(string folder, List<(Sprite, int)> targetList)
+    private void LoadSuitInto(string folder, List<CardEntry> targetList)
     {
         for (int i = 0; i < AllRankSuffixes.Length; i++)
         {
             Sprite s = LoadSpriteSafe($"Cartas/{folder}/{folder}_{AllRankSuffixes[i]}");
             if (s != null)
-                targetList.Add((s, AllRankPoints[i]));
+                targetList.Add(new CardEntry { sprite = s, points = AllRankPoints[i] });
         }
     }
 
@@ -152,12 +161,12 @@ public class ShooterGameManager : MonoBehaviour
 
     private void BuildCenterPortalVisual()
     {
-        // Marca discreta en el punto X (centro del mundo en Ground Plane)
+        // Marca discreta en el punto X (centro del mundo)
         centerPortalVisual = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
         centerPortalVisual.name = "CenterAnchorPortal";
         centerPortalVisual.transform.SetParent(transform, false);
-        centerPortalVisual.transform.localPosition = new Vector3(0f, 0.004f, 0f);
-        centerPortalVisual.transform.localScale = new Vector3(0.28f, 0.004f, 0.28f);
+        centerPortalVisual.transform.localPosition = new Vector3(0f, 0.008f, 0f);
+        centerPortalVisual.transform.localScale = new Vector3(0.55f, 0.008f, 0.55f);
         Destroy(centerPortalVisual.GetComponent<Collider>());
 
         MeshRenderer r = centerPortalVisual.GetComponent<MeshRenderer>();
@@ -193,33 +202,23 @@ public class ShooterGameManager : MonoBehaviour
 
     private void BuildRecycledParticles()
     {
-        GameObject pObj = new GameObject("RecycledPopParticles");
-        popParticles = pObj.AddComponent<ParticleSystem>();
-        var main = popParticles.main;
-        main.playOnAwake = false;
-        main.loop = false;
-        main.startLifetime = 0.45f;
-        main.startSpeed = 1.6f;
-        main.startSize = 0.045f;
-        main.gravityModifier = 0.6f;
-        main.maxParticles = 32;
-        main.simulationSpace = ParticleSystemSimulationSpace.World;
+        GameObject root = new GameObject("RecycledPopBurst");
+        for (int i = 0; i < popFragments.Length; i++)
+        {
+            GameObject frag = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+            frag.name = $"PopFrag_{i}";
+            frag.transform.SetParent(root.transform, false);
+            frag.transform.localScale = Vector3.one * 0.035f;
+            Destroy(frag.GetComponent<Collider>());
 
-        var emission = popParticles.emission;
-        emission.enabled = false; // Solo usamos Emit() manual para máximo ahorro
+            MeshRenderer mr = frag.GetComponent<MeshRenderer>();
+            mr.shadowCastingMode = ShadowCastingMode.Off;
+            mr.receiveShadows = false;
+            frag.SetActive(false);
 
-        var shape = popParticles.shape;
-        shape.shapeType = ParticleSystemShapeType.Sphere;
-        shape.radius = 0.05f;
-
-        popParticlesRenderer = pObj.GetComponent<ParticleSystemRenderer>();
-        popParticlesRenderer.shadowCastingMode = ShadowCastingMode.Off;
-        popParticlesRenderer.receiveShadows = false;
-        Shader unlit = Shader.Find("Universal Render Pipeline/Particles/Unlit")
-            ?? Shader.Find("Particles/Standard Unlit")
-            ?? Shader.Find("Sprites/Default");
-        if (unlit != null)
-            popParticlesRenderer.sharedMaterial = new Material(unlit);
+            popFragments[i] = frag.transform;
+            popFragmentRenderers[i] = mr;
+        }
     }
 
     // =========================================================================
@@ -240,7 +239,7 @@ public class ShooterGameManager : MonoBehaviour
 
         ReturnAllProjectilesToPool();
         SpawnRound(0);
-        OnFeedbackMessage?.Invoke("¡Ronda 1! Dispara a los globos de tu color. Cambia munición con As ♥ / As ♠.");
+        OnFeedbackMessage?.Invoke("¡Ronda 1! Dispara a los globos de tu color. Cambia munición con As Corazones / As Picas.");
         OnStateChanged?.Invoke();
     }
 
@@ -305,11 +304,11 @@ public class ShooterGameManager : MonoBehaviour
         }
     }
 
-    private static void PickRandomCard(List<(Sprite sprite, int points)> list, out Sprite sprite, out int points, Sprite fallback)
+    private static void PickRandomCard(List<CardEntry> list, out Sprite sprite, out int points, Sprite fallback)
     {
         if (list != null && list.Count > 0)
         {
-            var entry = list[UnityEngine.Random.Range(0, list.Count)];
+            CardEntry entry = list[UnityEngine.Random.Range(0, list.Count)];
             sprite = entry.sprite;
             points = entry.points;
         }
@@ -322,6 +321,8 @@ public class ShooterGameManager : MonoBehaviour
 
     private void Update()
     {
+        UpdatePopBurst();
+
         if (!IsPlaying || IsGameOver) return;
 
         TimeRemaining -= Time.deltaTime;
@@ -344,7 +345,7 @@ public class ShooterGameManager : MonoBehaviour
     public void SetAmmoColor(AmmoColor newAmmo)
     {
         CurrentAmmo = newAmmo;
-        string label = newAmmo == AmmoColor.Red ? "ROJA (♥ / ♦)" : "NEGRA (♠ / ♣)";
+        string label = newAmmo == AmmoColor.Red ? "ROJA (Corazones)" : "NEGRA (Picas)";
         OnFeedbackMessage?.Invoke($"Munición cambiada a {label}");
         OnStateChanged?.Invoke();
     }
@@ -429,7 +430,7 @@ public class ShooterGameManager : MonoBehaviour
             // Color incorrecto -> rebota y reinicia racha
             Combo = 0;
             balloon.PlayWrongColorBounce();
-            string needed = balloon.Type == BalloonType.Red ? "ROJA (As ♥)" : "NEGRA (As ♠)";
+            string needed = balloon.Type == BalloonType.Red ? "ROJA (As Corazones)" : "NEGRA (As Picas)";
             OnFeedbackMessage?.Invoke($"¡Color incorrecto! Usa munición {needed}.");
         }
 
@@ -438,14 +439,46 @@ public class ShooterGameManager : MonoBehaviour
 
     private void EmitPopEffect(Vector3 worldPos, BalloonType type)
     {
-        if (popParticles == null) return;
-        popParticles.transform.position = worldPos;
+        popOrigin = worldPos;
+        popEffectTimer = 0.30f;
 
-        var main = popParticles.main;
-        if (type == BalloonType.Red) main.startColor = new Color(1f, 0.25f, 0.3f, 1f);
-        else if (type == BalloonType.Black) main.startColor = new Color(0.25f, 0.3f, 0.45f, 1f);
-        else main.startColor = new Color(1f, 0.85f, 0.2f, 1f);
+        Material mat = type == BalloonType.Red ? redBalloonMat :
+                       (type == BalloonType.Black ? blackBalloonMat : goldBalloonMat);
 
-        popParticles.Emit(12);
+        for (int i = 0; i < popFragments.Length; i++)
+        {
+            if (popFragments[i] == null) continue;
+            popFragments[i].position = worldPos;
+            popFragments[i].localScale = Vector3.one * 0.04f;
+            popFragments[i].gameObject.SetActive(true);
+            if (mat != null && popFragmentRenderers[i] != null)
+                popFragmentRenderers[i].sharedMaterial = mat;
+
+            float a = (i / (float)popFragments.Length) * Mathf.PI * 2f;
+            popFragmentDirs[i] = new Vector3(Mathf.Cos(a), UnityEngine.Random.Range(0.2f, 0.9f), Mathf.Sin(a)).normalized;
+        }
+    }
+
+    private void UpdatePopBurst()
+    {
+        if (popEffectTimer <= 0f) return;
+
+        popEffectTimer -= Time.deltaTime;
+        float progress = 1f - Mathf.Clamp01(popEffectTimer / 0.30f);
+
+        for (int i = 0; i < popFragments.Length; i++)
+        {
+            if (popFragments[i] == null) continue;
+            if (popEffectTimer <= 0f)
+            {
+                popFragments[i].gameObject.SetActive(false);
+            }
+            else
+            {
+                popFragments[i].position = popOrigin + popFragmentDirs[i] * (progress * 0.25f);
+                float s = Mathf.Lerp(0.045f, 0.004f, progress);
+                popFragments[i].localScale = new Vector3(s, s, s);
+            }
+        }
     }
 }

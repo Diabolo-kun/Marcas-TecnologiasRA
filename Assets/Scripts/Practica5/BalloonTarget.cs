@@ -44,15 +44,15 @@ public class BalloonTarget : MonoBehaviour
     {
         // Collider generoso en espacio local para que acertar en RA sea fluido
         hitCollider = gameObject.AddComponent<SphereCollider>();
-        hitCollider.radius = 0.13f;
-        hitCollider.center = new Vector3(0f, 0.02f, 0f);
+        hitCollider.radius = 0.26f;
+        hitCollider.center = new Vector3(0f, 0.04f, 0f);
 
-        // Esfera del globo (sin sombras para máximo rendimiento en móvil)
+        // Esfera del globo (grande y sin sombras para máximo rendimiento en móvil)
         GameObject sphere = GameObject.CreatePrimitive(PrimitiveType.Sphere);
         sphere.name = "BalloonMesh";
         sphere.transform.SetParent(transform, false);
-        sphere.transform.localPosition = new Vector3(0f, 0.04f, 0f);
-        sphere.transform.localScale = new Vector3(0.16f, 0.20f, 0.16f);
+        sphere.transform.localPosition = new Vector3(0f, 0.08f, 0f);
+        sphere.transform.localScale = new Vector3(0.34f, 0.42f, 0.34f);
         Destroy(sphere.GetComponent<Collider>());
 
         balloonRenderer = sphere.GetComponent<MeshRenderer>();
@@ -63,8 +63,8 @@ public class BalloonTarget : MonoBehaviour
         GameObject rope = GameObject.CreatePrimitive(PrimitiveType.Cube);
         rope.name = "String";
         rope.transform.SetParent(transform, false);
-        rope.transform.localPosition = new Vector3(0f, -0.075f, 0f);
-        rope.transform.localScale = new Vector3(0.004f, 0.06f, 0.004f);
+        rope.transform.localPosition = new Vector3(0f, -0.15f, 0f);
+        rope.transform.localScale = new Vector3(0.008f, 0.12f, 0.008f);
         Destroy(rope.GetComponent<Collider>());
 
         MeshRenderer ropeRend = rope.GetComponent<MeshRenderer>();
@@ -90,12 +90,12 @@ public class BalloonTarget : MonoBehaviour
         // Carta de Balatro colgando debajo del globo
         GameObject holder = new GameObject("CardHolder");
         holder.transform.SetParent(transform, false);
-        holder.transform.localPosition = new Vector3(0f, -0.155f, 0f);
+        holder.transform.localPosition = new Vector3(0f, -0.32f, 0f);
         cardHolder = holder.transform;
 
         GameObject spriteObj = new GameObject("CardSprite");
         spriteObj.transform.SetParent(cardHolder, false);
-        spriteObj.transform.localScale = Vector3.one * 0.14f;
+        spriteObj.transform.localScale = Vector3.one * 0.28f;
         cardSpriteRenderer = spriteObj.AddComponent<SpriteRenderer>();
         cardSpriteRenderer.sortingOrder = 5;
 

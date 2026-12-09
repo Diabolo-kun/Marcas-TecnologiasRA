@@ -15,11 +15,24 @@ public class AmmoMarkController : MonoBehaviour
     [Header("Elementos Visuales sobre la Marca")]
     public Transform floatingVisual;
     public Transform virtualButtonTransform;
-    public float floatAmplitude = 0.04f;
+    public float floatAmplitude = 0.08f;
     public float floatSpeed = 2.2f;
+
+    [Header("Opciones de Tracking y Botón Virtual")]
+    [Tooltip("Solo visible cuando la marca está realmente en cámara (TRACKED). Al dejar de verla desaparece al instante.")]
+    public bool onlyWhenTracked = true;
+
+    [Tooltip("Permite activar el botón también tapando brevemente la marca con el dedo (oclusión física 0.15s - 1.0s) además de tocar en pantalla.")]
+    public bool enablePhysicalOcclusionPress = true;
+    public float minOcclusionSeconds = 0.15f;
+    public float maxOcclusionSeconds = 1.0f;
+    public float pressCooldown = 0.8f;
 
     private ObserverBehaviour observer;
     private bool isTracked = false;
+    private float trackingLostTime = -10f;
+    private float lastPressTime = -10f;
+    private bool wasTrackedBeforeLoss = false;
     private Vector3 initialVisualLocalPos;
     private Vector3 initialButtonLocalPos;
     private Coroutine pressCoroutine;
@@ -78,12 +91,30 @@ public class AmmoMarkController : MonoBehaviour
 
     private void HandleTargetStatusChanged(ObserverBehaviour behaviour, TargetStatus status)
     {
-        bool tracked = status.Status == Status.TRACKED || status.Status == Status.EXTENDED_TRACKED;
+        bool tracked = onlyWhenTracked
+            ? (status.Status == Status.TRACKED)
+            : (status.Status == Status.TRACKED || status.Status == Status.EXTENDED_TRACKED);
+
         if (tracked == isTracked) return;
 
         isTracked = tracked;
         trackedCount = Mathf.Max(0, trackedCount + (isTracked ? 1 : -1));
         SetContentVisible(isTracked);
+
+        if (!isTracked)
+        {
+            trackingLostTime = Time.time;
+            wasTrackedBeforeLoss = true;
+        }
+        else if (enablePhysicalOcclusionPress && wasTrackedBeforeLoss)
+        {
+            float occludedDuration = Time.time - trackingLostTime;
+            wasTrackedBeforeLoss = false;
+            if (occludedDuration >= minOcclusionSeconds && occludedDuration <= maxOcclusionSeconds)
+            {
+                OnVirtualButtonPressed();
+            }
+        }
     }
 
     private void SetContentVisible(bool visible)
@@ -97,6 +128,8 @@ public class AmmoMarkController : MonoBehaviour
     public void OnVirtualButtonPressed()
     {
         if (!isTracked || gameManager == null) return;
+        if (Time.time - lastPressTime < pressCooldown) return;
+        lastPressTime = Time.time;
 
         if (pressCoroutine != null) StopCoroutine(pressCoroutine);
         pressCoroutine = StartCoroutine(AnimatePress());
@@ -112,12 +145,4 @@ public class AmmoMarkController : MonoBehaviour
         virtualButtonTransform.localPosition = initialButtonLocalPos;
         pressCoroutine = null;
     }
-}
-
-/// <summary>
-/// Hitbox del botón virtual 3D debajo de cada marca de munición.
-/// </summary>
-public class AmmoVirtualButtonHitbox : MonoBehaviour
-{
-    public AmmoMarkController controller;
 }

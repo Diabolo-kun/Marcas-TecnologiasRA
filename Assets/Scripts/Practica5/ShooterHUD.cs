@@ -2,12 +2,11 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// Interfaz horizontal (Landscape) para "Balatro Pop AR" (Práctica 5):
-/// - Bloquea orientación a horizontal SOLO en esta escena.
-/// - Retícula central tintada según munición activa (Roja ♥ / Negra ♠).
-/// - Indicador claro de munición actual, ronda, tiempo, globos, puntos y combo.
-/// - Botón de respaldo si Ground Plane tarda > 5s en una mesa lisa.
-/// - Panel "¿Cómo jugar?" pensado para uso 100% autónomo por otro compañero.
+/// Interfaz vertical (Portrait) para "Balatro Pop AR" (Práctica 5 con 3 marcas):
+/// - Bloquea orientación a vertical SOLO en esta escena.
+/// - Indicador claro de munición actual (ROJA / NEGRA), ronda, tiempo, globos, puntos y combo.
+/// - Panel "¿Cómo jugar?" para uso 100% autónomo por otro compañero.
+/// - Estado real de sensores 6DOF visible únicamente dentro del panel Test.
 /// </summary>
 public class ShooterHUD : MonoBehaviour
 {
@@ -21,14 +20,12 @@ public class ShooterHUD : MonoBehaviour
     private Text statusText;
     private Image ammoBadgeBg;
     private Text ammoBadgeText;
-    private Image crosshairH;
-    private Image crosshairV;
-    private GameObject fallbackPlaceButtonObj;
     private GameObject helpPanel;
     private GameObject endPanel;
     private Text endTitleText;
     private Text endSummaryText;
     private GameObject testPanel;
+    private Text testSensorStatusText;
 
     private float uiRefreshTimer = 0f;
 
@@ -58,8 +55,9 @@ public class ShooterHUD : MonoBehaviour
         if (arSetup != null)
         {
             arSetup.OnZonePlacedChanged += HandleZonePlacedChanged;
-            arSetup.OnSurfaceDetectedChanged += HandleSurfaceChanged;
+            arSetup.OnCenterMarkTrackedChanged += HandleCenterMarkChanged;
             arSetup.OnTestModeChanged += HandleTestModeChanged;
+            arSetup.OnDevicePoseStatusChanged += HandleSensorStatusChanged;
         }
     }
 
@@ -74,40 +72,43 @@ public class ShooterHUD : MonoBehaviour
         if (arSetup != null)
         {
             arSetup.OnZonePlacedChanged -= HandleZonePlacedChanged;
-            arSetup.OnSurfaceDetectedChanged -= HandleSurfaceChanged;
+            arSetup.OnCenterMarkTrackedChanged -= HandleCenterMarkChanged;
             arSetup.OnTestModeChanged -= HandleTestModeChanged;
+            arSetup.OnDevicePoseStatusChanged -= HandleSensorStatusChanged;
         }
     }
 
     private void Start()
     {
         HandleZonePlacedChanged(arSetup != null && arSetup.IsZonePlaced);
+        if (arSetup != null) HandleSensorStatusChanged(arSetup.DevicePoseStatusText);
         RefreshHUD();
     }
 
     private void Update()
     {
-        // Refresco ligero del reloj (4 veces por segundo en vez de cada frame para ahorrar GC/CPU en móvil)
+        // Refresco ligero del reloj (4 veces por segundo para ahorrar CPU/GC en móvil)
         uiRefreshTimer += Time.deltaTime;
         if (uiRefreshTimer >= 0.25f)
         {
             uiRefreshTimer = 0f;
             if (gameManager != null && gameManager.IsPlaying)
                 RefreshStatsText();
-
-            if (fallbackPlaceButtonObj != null && arSetup != null)
-            {
-                bool showFallback = !arSetup.IsZonePlaced && !arSetup.IsTestMode && arSetup.WaitingForPlaneSeconds >= 5f;
-                if (fallbackPlaceButtonObj.activeSelf != showFallback)
-                    fallbackPlaceButtonObj.SetActive(showFallback);
-            }
         }
     }
 
-    private void HandleSurfaceChanged(bool detected)
+    private void HandleSensorStatusChanged(string sensorText)
     {
-        if (arSetup != null && !arSetup.IsZonePlaced && !arSetup.IsTestMode)
-            HandleZonePlacedChanged(false);
+        if (testSensorStatusText != null)
+            testSensorStatusText.text = sensorText;
+    }
+
+    private void HandleCenterMarkChanged(bool tracked)
+    {
+        if (arSetup != null && arSetup.IsZonePlaced && !arSetup.IsTestMode && tracked)
+        {
+            SetStatus("Centro del mundo actualizado con la carta Joker.");
+        }
     }
 
     private void HandleTestModeChanged(bool active)
@@ -117,17 +118,12 @@ public class ShooterHUD : MonoBehaviour
 
     private void HandleZonePlacedChanged(bool placed)
     {
-        if (fallbackPlaceButtonObj != null)
-            fallbackPlaceButtonObj.SetActive(false);
-
         if (arSetup != null && arSetup.IsTestMode)
-            SetStatus("MODO TEST: Zona fija delante de ti. Toca para disparar y usa los botones para cambiar color.");
+            SetStatus("MODO TEST: Zona colocada delante de ti. Toca los globos para disparar.");
         else if (placed)
-            SetStatus("Zona fijada en X. Toca para disparar. Usa tus cartas As ♥ / As ♠ para cambiar munición.");
-        else if (arSetup != null && arSetup.IsSurfaceDetected)
-            SetStatus("✓ Superficie detectada. Toca la pantalla para fijar el centro X de los globos.");
+            SetStatus("Centro fijado. Toca los globos para disparar. As Corazones / As Picas cambian munición.");
         else
-            SetStatus("Paso 1: Apunta a una superficie con textura y mueve el móvil suavemente.");
+            SetStatus("Paso 1: Apunta a la carta JOKER para fijar el centro del mundo.");
     }
 
     private void SetStatus(string msg)
@@ -142,12 +138,9 @@ public class ShooterHUD : MonoBehaviour
 
         bool isRed = gameManager.CurrentAmmo == AmmoColor.Red;
         Color ammoColor = isRed ? new Color(0.86f, 0.16f, 0.22f, 0.95f) : new Color(0.14f, 0.16f, 0.24f, 0.95f);
-        Color reticleColor = isRed ? new Color(1f, 0.30f, 0.35f, 0.9f) : new Color(0.75f, 0.85f, 1f, 0.9f);
 
         if (ammoBadgeBg != null) ammoBadgeBg.color = ammoColor;
-        if (ammoBadgeText != null) ammoBadgeText.text = isRed ? "MUNICIÓN: ROJA ♥" : "MUNICIÓN: NEGRA ♠";
-        if (crosshairH != null) crosshairH.color = reticleColor;
-        if (crosshairV != null) crosshairV.color = reticleColor;
+        if (ammoBadgeText != null) ammoBadgeText.text = isRed ? "MUNICIÓN: ROJA (CORAZONES)" : "MUNICIÓN: NEGRA (PICAS)";
     }
 
     private void RefreshStatsText()
@@ -186,16 +179,7 @@ public class ShooterHUD : MonoBehaviour
         gameObject.AddComponent<GraphicRaycaster>();
         Font defaultFont = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
 
-        // Retícula central (sin RaycastTarget para no bloquear disparos)
-        GameObject chH = CreatePanel("CrosshairH", transform, Color.white, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-24, -3), new Vector2(24, 3));
-        crosshairH = chH.GetComponent<Image>();
-        crosshairH.raycastTarget = false;
-
-        GameObject chV = CreatePanel("CrosshairV", transform, Color.white, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-3, -24), new Vector2(3, 24));
-        crosshairV = chV.GetComponent<Image>();
-        crosshairV.raycastTarget = false;
-
-        // Barra superior (adaptada a vertical)
+        // Barra superior (vertical)
         GameObject topBar = CreatePanel("TopBar", transform, new Color(0.06f, 0.08f, 0.11f, 0.85f),
             new Vector2(0, 1), new Vector2(1, 1), new Vector2(0, -175), Vector2.zero);
 
@@ -207,21 +191,15 @@ public class ShooterHUD : MonoBehaviour
             new Vector2(0, 0), new Vector2(1, 0.52f), new Vector2(18, 6), new Vector2(-18, 0));
         statusText.alignment = TextAnchor.MiddleCenter;
 
-        // Indicador grande de munición activa (abajo izquierda, encima de barra inferior)
+        // Indicador grande de munición activa
         GameObject ammoBadge = CreatePanel("AmmoBadge", transform, new Color(0.86f, 0.16f, 0.22f, 0.95f),
-            new Vector2(0.04f, 0.085f), new Vector2(0.54f, 0.135f), Vector2.zero, Vector2.zero);
+            new Vector2(0.04f, 0.085f), new Vector2(0.68f, 0.135f), Vector2.zero, Vector2.zero);
         ammoBadgeBg = ammoBadge.GetComponent<Image>();
         ammoBadgeBg.raycastTarget = false;
-        ammoBadgeText = CreateText("AmmoBadgeText", ammoBadge.transform, defaultFont, 26, FontStyle.Bold, Color.white,
+        ammoBadgeText = CreateText("AmmoBadgeText", ammoBadge.transform, defaultFont, 22, FontStyle.Bold, Color.white,
             Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
         ammoBadgeText.alignment = TextAnchor.MiddleCenter;
         ammoBadgeText.raycastTarget = false;
-
-        // Botón de respaldo si la mesa tarda > 5s en detectarse
-        fallbackPlaceButtonObj = CreateButtonReturn("BtnFallbackPlace", transform, defaultFont, "¿Mesa lisa? Fijar zona aquí",
-            new Color(0.14f, 0.58f, 0.34f, 0.96f), new Vector2(0.15f, 0.22f), new Vector2(0.85f, 0.29f),
-            () => arSetup?.ForcePlaceZoneInFrontOfCamera());
-        fallbackPlaceButtonObj.SetActive(false);
 
         // Barra inferior de botones
         GameObject bottomBar = CreatePanel("BottomBar", transform, new Color(0, 0, 0, 0),
@@ -231,12 +209,12 @@ public class ShooterHUD : MonoBehaviour
         {
             CreateButton("BtnHelp", bottomBar.transform, defaultFont, "¿Cómo jugar?", new Color(0.18f, 0.48f, 0.85f, 0.95f),
                 new Vector2(0.02f, 0), new Vector2(0.25f, 1), () => helpPanel.SetActive(!helpPanel.activeSelf));
-            CreateButton("BtnMoveZone", bottomBar.transform, defaultFont, "Mover Zona", new Color(0.25f, 0.30f, 0.36f, 0.95f),
-                new Vector2(0.27f, 0), new Vector2(0.52f, 1), () => { endPanel?.SetActive(false); arSetup?.RepositionZone(); });
+            CreateButton("BtnResetCenter", bottomBar.transform, defaultFont, "Cambiar Centro", new Color(0.25f, 0.30f, 0.36f, 0.95f),
+                new Vector2(0.27f, 0), new Vector2(0.54f, 1), () => { endPanel?.SetActive(false); arSetup?.ResetWorldCenter(); });
             CreateButton("BtnRestart", bottomBar.transform, defaultFont, "Reiniciar", new Color(0.75f, 0.22f, 0.22f, 0.95f),
-                new Vector2(0.54f, 0), new Vector2(0.77f, 1), () => { endPanel?.SetActive(false); if (arSetup != null && arSetup.IsZonePlaced) gameManager?.StartNewMatch(); });
+                new Vector2(0.56f, 0), new Vector2(0.78f, 1), () => { endPanel?.SetActive(false); if (arSetup != null && arSetup.IsZonePlaced) gameManager?.StartNewMatch(); });
             CreateButton("BtnTest", bottomBar.transform, defaultFont, "Test", new Color(0.55f, 0.35f, 0.78f, 0.95f),
-                new Vector2(0.79f, 0), new Vector2(0.98f, 1), () => arSetup?.SetTestMode(!arSetup.IsTestMode));
+                new Vector2(0.80f, 0), new Vector2(0.98f, 1), () => arSetup?.SetTestMode(!arSetup.IsTestMode));
 
             BuildTestPanel(defaultFont);
         }
@@ -244,8 +222,8 @@ public class ShooterHUD : MonoBehaviour
         {
             CreateButton("BtnHelp", bottomBar.transform, defaultFont, "¿Cómo jugar?", new Color(0.18f, 0.48f, 0.85f, 0.95f),
                 new Vector2(0.04f, 0), new Vector2(0.34f, 1), () => helpPanel.SetActive(!helpPanel.activeSelf));
-            CreateButton("BtnMoveZone", bottomBar.transform, defaultFont, "Mover Zona", new Color(0.25f, 0.30f, 0.36f, 0.95f),
-                new Vector2(0.36f, 0), new Vector2(0.65f, 1), () => { endPanel?.SetActive(false); arSetup?.RepositionZone(); });
+            CreateButton("BtnResetCenter", bottomBar.transform, defaultFont, "Cambiar Centro", new Color(0.25f, 0.30f, 0.36f, 0.95f),
+                new Vector2(0.36f, 0), new Vector2(0.65f, 1), () => { endPanel?.SetActive(false); arSetup?.ResetWorldCenter(); });
             CreateButton("BtnRestart", bottomBar.transform, defaultFont, "Reiniciar", new Color(0.75f, 0.22f, 0.22f, 0.95f),
                 new Vector2(0.67f, 0), new Vector2(0.96f, 1), () => { endPanel?.SetActive(false); if (arSetup != null && arSetup.IsZonePlaced) gameManager?.StartNewMatch(); });
         }
@@ -263,24 +241,24 @@ public class ShooterHUD : MonoBehaviour
             new Vector2(0, 0.15f), new Vector2(1, 0.85f), new Vector2(32, 0), new Vector2(-32, 0));
         helpBody.alignment = TextAnchor.UpperLeft;
         helpBody.text =
-            "1. FIJAR EL CENTRO DE LA ZONA (Ground Plane):\n" +
-            "   Apunta a una mesa o suelo con textura y toca la pantalla para fijar el centro X.\n" +
-            "   Los globos flotarán en 3D alrededor de ese punto fijo (solo cambia si pulsas 'Mover Zona').\n\n" +
+            "1. FIJAR EL CENTRO DEL MUNDO (Carta JOKER):\n" +
+            "   • Apunta con la cámara a la carta física JOKER para fijar el centro 3D de la partida.\n" +
+            "   • Los globos seguirán visibles aunque dejes de apuntar al Joker: muévete alrededor.\n" +
+            "   • Si vuelves a apuntar al Joker (o lo mueves de sitio), el centro se actualiza al instante.\n\n" +
             "2. DISPARAR Y REGLA DE COLOR:\n" +
-            "   • Muévete y gira con el móvil para apuntar a los globos con la retícula y toca para lanzar cartas.\n" +
-            "   • Munición ROJA (♥) solo revienta globos ROJOS (♥/♦).\n" +
-            "   • Munición NEGRA (♠) solo revienta globos NEGROS (♠/♣).\n" +
-            "   • Globos DORADOS (Joker) se rompen con cualquier color y valen x2.\n" +
-            "   • Si disparas con el color equivocado, el globo rebota y pierdes tu combo.\n\n" +
-            "3. CAMBIAR DE MUNICIÓN (Marcas Físicas + Botones Virtuales):\n" +
-            "   • Apunta a la carta física AS DE CORAZONES y pulsa su botón para cargar ROJAS ♥.\n" +
-            "   • Apunta a la carta física AS DE PICAS y pulsa su botón para cargar NEGRAS ♠.";
+            "   • Toca directamente sobre el globo al que quieras lanzar una carta 3D.\n" +
+            "   • Munición ROJA solo revienta globos ROJOS (Corazones/Diamantes).\n" +
+            "   • Munición NEGRA solo revienta globos NEGROS (Picas/Tréboles).\n" +
+            "   • Globos DORADOS se rompen con cualquier color y valen x2.\n\n" +
+            "3. CAMBIAR DE MUNICIÓN (Botones Virtuales):\n" +
+            "   • Apunta al AS DE CORAZONES y pulsa su botón (o tápalo brevemente) -> ROJAS.\n" +
+            "   • Apunta al AS DE PICAS y pulsa su botón (o tápalo brevemente) -> NEGRAS.";
 
         CreateButton("BtnCloseHelp", helpPanel.transform, defaultFont, "Entendido", new Color(0.14f, 0.62f, 0.32f, 1f),
             new Vector2(0.32f, 0.03f), new Vector2(0.68f, 0.13f), () => helpPanel.SetActive(false));
         helpPanel.SetActive(false);
 
-        // Panel Fin de Partida (Victoria / Tiempo Agotado)
+        // Panel Fin de Partida
         endPanel = CreatePanel("EndPanel", transform, new Color(0.06f, 0.12f, 0.10f, 0.95f),
             new Vector2(0.08f, 0.30f), new Vector2(0.92f, 0.70f), Vector2.zero, Vector2.zero);
 
@@ -304,16 +282,21 @@ public class ShooterHUD : MonoBehaviour
     private void BuildTestPanel(Font font)
     {
         testPanel = CreatePanel("TestPanel", transform, new Color(0.10f, 0.08f, 0.16f, 0.92f),
-            new Vector2(0.04f, 0.145f), new Vector2(0.96f, 0.205f), Vector2.zero, Vector2.zero);
+            new Vector2(0.04f, 0.145f), new Vector2(0.96f, 0.235f), Vector2.zero, Vector2.zero);
 
-        CreateButton("BtnTestRed", testPanel.transform, font, "Cargar Rojas ♥", new Color(0.82f, 0.18f, 0.22f, 1f),
-            new Vector2(0.02f, 0.12f), new Vector2(0.33f, 0.88f), () => gameManager?.SetAmmoColor(AmmoColor.Red));
+        testSensorStatusText = CreateText("TestSensorStatus", testPanel.transform, font, 21, FontStyle.Bold, new Color(0.65f, 0.92f, 1f),
+            new Vector2(0.02f, 0.62f), new Vector2(0.98f, 0.96f), Vector2.zero, Vector2.zero);
+        testSensorStatusText.alignment = TextAnchor.MiddleCenter;
+        testSensorStatusText.text = "Sensores 6DOF: Iniciando...";
 
-        CreateButton("BtnTestBlack", testPanel.transform, font, "Cargar Negras ♠", new Color(0.16f, 0.20f, 0.30f, 1f),
-            new Vector2(0.35f, 0.12f), new Vector2(0.66f, 0.88f), () => gameManager?.SetAmmoColor(AmmoColor.Black));
+        CreateButton("BtnTestRed", testPanel.transform, font, "Cargar Rojas", new Color(0.82f, 0.18f, 0.22f, 1f),
+            new Vector2(0.02f, 0.08f), new Vector2(0.33f, 0.58f), () => gameManager?.SetAmmoColor(AmmoColor.Red));
+
+        CreateButton("BtnTestBlack", testPanel.transform, font, "Cargar Negras", new Color(0.16f, 0.20f, 0.30f, 1f),
+            new Vector2(0.35f, 0.08f), new Vector2(0.66f, 0.58f), () => gameManager?.SetAmmoColor(AmmoColor.Black));
 
         CreateButton("BtnTestClose", testPanel.transform, font, "Cerrar Test (RA)", new Color(0.25f, 0.45f, 0.72f, 1f),
-            new Vector2(0.68f, 0.12f), new Vector2(0.98f, 0.88f), () => arSetup?.SetTestMode(false));
+            new Vector2(0.68f, 0.08f), new Vector2(0.98f, 0.58f), () => arSetup?.SetTestMode(false));
 
         testPanel.SetActive(false);
     }
@@ -354,17 +337,11 @@ public class ShooterHUD : MonoBehaviour
 
     private static void CreateButton(string name, Transform parent, Font font, string label, Color bgColor, Vector2 anchorMin, Vector2 anchorMax, UnityEngine.Events.UnityAction onClick)
     {
-        CreateButtonReturn(name, parent, font, label, bgColor, anchorMin, anchorMax, onClick);
-    }
-
-    private static GameObject CreateButtonReturn(string name, Transform parent, Font font, string label, Color bgColor, Vector2 anchorMin, Vector2 anchorMax, UnityEngine.Events.UnityAction onClick)
-    {
         GameObject obj = CreatePanel(name, parent, bgColor, anchorMin, anchorMax, Vector2.zero, Vector2.zero);
         Button btn = obj.AddComponent<Button>();
         btn.onClick.AddListener(onClick);
         Text t = CreateText("Text", obj.transform, font, 24, FontStyle.Bold, Color.white, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
         t.text = label;
         t.alignment = TextAnchor.MiddleCenter;
-        return obj;
     }
 }

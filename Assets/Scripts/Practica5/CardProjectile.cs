@@ -15,7 +15,7 @@ public class CardProjectile : MonoBehaviour
     private float gravity;
     private float lifeTimer;
     private float maxLifetime = 2.4f;
-    private float hitRadius = 0.075f;
+    private float hitRadius = 0.14f;
     private ShooterGameManager ownerManager;
 
     public void BuildOnce(ShooterGameManager manager)
@@ -25,7 +25,7 @@ public class CardProjectile : MonoBehaviour
         GameObject visual = new GameObject("ProjectileCardSprite");
         visual.transform.SetParent(transform, false);
         visual.transform.localRotation = Quaternion.Euler(90f, 0f, 0f);
-        visual.transform.localScale = Vector3.one * 0.11f;
+        visual.transform.localScale = Vector3.one * 0.22f;
         cardRenderer = visual.AddComponent<SpriteRenderer>();
         cardRenderer.sortingOrder = 15;
 
